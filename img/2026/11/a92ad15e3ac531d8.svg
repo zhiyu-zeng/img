@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="605" viewBox="0 0 1280 605" role="img" aria-labelledby="title desc">
+  <title id="title">Recovered extension Gmail collection flow</title>
+  <desc id="desc">Conditional flow from recovered code, not observed Gmail theft: if Chrome loads the extension and an authenticated Gmail session is usable, the worker checks account slots zero through nine, discovers unread messages through Atom feeds and queues them, retrieves message contents using the browser session, and posts selected fields to the collector. Local state tracks pending messages, acknowledgments and retries.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#c8c8c8" stroke-width="1.5"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #d8d8d8; font-size: 25px; }
+      .heading { font-size: 30px; }
+      .muted { fill: #ababab; font-size: 23px; }
+      .box { fill: #282828; stroke: #c8c8c8; stroke-width: 2; }
+      .edge { fill: none; stroke: #c8c8c8; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <path fill="#202020" d="M0 0h1280v605H0z"/>
+  <text x="30" y="45" class="heading">Fake Google Sheets extension: Gmail collection</text>
+  <rect x="30" y="120" width="570" height="130" rx="12" class="box"/>
+  <text x="52" y="160">1. Discover accounts</text>
+  <text x="52" y="200" class="muted">Check Gmail account slots 0–9</text>
+  <text x="52" y="231" class="muted">Use the browser's authenticated session</text>
+  <path d="M600 185H670" class="edge"/>
+  <rect x="680" y="120" width="570" height="130" rx="12" class="box"/>
+  <text x="702" y="160">2. Discover and queue unread messages</text>
+  <text x="702" y="200" class="muted">Read Atom feeds; track mailbox identities</text>
+  <text x="702" y="231" class="muted">Queue messages not already processed</text>
+  <path d="M965 250V290H315V320" class="edge"/>
+  <rect x="30" y="330" width="570" height="130" rx="12" class="box"/>
+  <text x="52" y="370">3. Retrieve message contents</text>
+  <text x="52" y="410" class="muted">Fetch and parse MIME using session credentials</text>
+  <text x="52" y="441" class="muted">Select message text; omit attachment binaries</text>
+  <path d="M600 395H670" class="edge"/>
+  <rect x="680" y="330" width="570" height="130" rx="12" class="box"/>
+  <text x="702" y="370">4. Deliver selected fields</text>
+  <text x="702" y="410" class="muted">Form POST to collector /m; omit credentials</text>
+  <text x="702" y="441" class="muted">id · title · content · mail · sender</text>
+  <rect x="30" y="500" width="1220" height="75" rx="12" fill="#282828" stroke="#ababab" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="52" y="546" class="muted">Persistent queue + acknowledgments + retries • one-minute alarm + startup / installation listeners</text>
+</svg>
