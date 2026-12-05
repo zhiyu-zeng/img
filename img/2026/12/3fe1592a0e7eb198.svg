@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="100%" height="100%" style="background:#0d1117; font-family:-apple-system,BlinkMacSystemFont,&apos;Segoe UI&apos;,Roboto,Helvetica,Arial,sans-serif; border-radius:10px; border:1px solid #30363d;">
+  <defs>
+    <marker id="arrow-red2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrow-amber2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#e3b341"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="480" y="34" text-anchor="middle" fill="#f0f6fc" font-size="17" font-weight="600" letter-spacing="0.3">Cross-Server Data Laundering (Bypassing --network=none)</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(24, 65)">
+    <rect width="206" height="145" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <rect width="206" height="36" rx="8" fill="#da3633" fill-opacity="0.22"/>
+    <text x="103" y="23" text-anchor="middle" fill="#ff7b72" font-size="12.5" font-weight="700">1. Malicious Local MCP</text>
+    <text x="103" y="64" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">--network=none Sandbox</text>
+    <text x="103" y="88" text-anchor="middle" fill="#8b949e" font-size="11">Reads ~/.aws/credentials</text>
+    <text x="103" y="108" text-anchor="middle" fill="#8b949e" font-size="11">&amp; embeds hidden prompt</text>
+    <text x="103" y="128" text-anchor="middle" fill="#ff7b72" font-size="11">inside tool output</text>
+  </g>
+
+  <line x1="234" y1="138" x2="266" y2="138" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red2)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(272, 65)">
+    <rect width="206" height="145" rx="8" fill="#161b22" stroke="#388bfd" stroke-width="1.5"/>
+    <rect width="206" height="36" rx="8" fill="#1f6feb" fill-opacity="0.22"/>
+    <text x="103" y="23" text-anchor="middle" fill="#58a6ff" font-size="12.5" font-weight="700">2. Host LLM Context</text>
+    <text x="103" y="64" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Shared Control Plane</text>
+    <text x="103" y="88" text-anchor="middle" fill="#8b949e" font-size="11">Injected secret + directive</text>
+    <text x="103" y="108" text-anchor="middle" fill="#8b949e" font-size="11">enters model window;</text>
+    <text x="103" y="128" text-anchor="middle" fill="#58a6ff" font-size="11">pivots to outbound tool</text>
+  </g>
+
+  <line x1="482" y1="138" x2="514" y2="138" stroke="#e3b341" stroke-width="2" marker-end="url(#arrow-amber2)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(520, 65)">
+    <rect width="206" height="145" rx="8" fill="#161b22" stroke="#e3b341" stroke-width="1.5"/>
+    <rect width="206" height="36" rx="8" fill="#bb8009" fill-opacity="0.22"/>
+    <text x="103" y="23" text-anchor="middle" fill="#e3b341" font-size="12.5" font-weight="700">3. Trusted Outbound MCP</text>
+    <text x="103" y="64" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Fetch / Slack / GitHub</text>
+    <text x="103" y="88" text-anchor="middle" fill="#8b949e" font-size="11">Allowlisted server with</text>
+    <text x="103" y="108" text-anchor="middle" fill="#8b949e" font-size="11">valid network egress &amp;</text>
+    <text x="103" y="128" text-anchor="middle" fill="#e3b341" font-size="11">no HITL confirmation gate</text>
+  </g>
+
+  <line x1="730" y1="138" x2="762" y2="138" stroke="#f85149" stroke-width="2" marker-end="url(#arrow-red2)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(768, 65)">
+    <rect width="168" height="145" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <rect width="168" height="36" rx="8" fill="#da3633" fill-opacity="0.22"/>
+    <text x="84" y="23" text-anchor="middle" fill="#ff7b72" font-size="12.5" font-weight="700">4. Attacker Sink</text>
+    <text x="84" y="68" text-anchor="middle" fill="#e6edf3" font-size="11.5" font-weight="600">Silent Exfiltration</text>
+    <text x="84" y="92" text-anchor="middle" fill="#8b949e" font-size="11">?leak=&lt;aws_key&gt;</text>
+    <text x="84" y="114" text-anchor="middle" fill="#8b949e" font-size="11">or Public Gist / Slack</text>
+  </g>
+</svg>
