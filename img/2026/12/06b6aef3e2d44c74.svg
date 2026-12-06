@@ -1,0 +1,27 @@
+<svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6E675C"/>
+    </marker>
+  </defs>
+  <rect width="800" height="460" fill="#F4F1E8"/>
+
+  <text x="40" y="50" font-family="monospace" font-size="22" font-weight="bold" fill="#2B2823">Finding the kernel without a leak</text>
+
+  <rect x="150" y="90" width="500" height="70" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="400" y="133" font-family="monospace" font-size="20" fill="#2B2823" text-anchor="middle">1. Try the next 2 MB address</text>
+
+  <rect x="150" y="200" width="500" height="70" fill="#FBF9F3" stroke="#8A9FC0" stroke-width="2"/>
+  <text x="400" y="243" font-family="monospace" font-size="20" fill="#2B2823" text-anchor="middle">2. Map the banner page into the window</text>
+
+  <rect x="150" y="310" width="500" height="70" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="400" y="353" font-family="monospace" font-size="20" fill="#2B2823" text-anchor="middle">3. Does it show "Linux version 6."?</text>
+
+  <line x1="400" y1="160" x2="400" y2="198" stroke="#6E675C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="400" y1="270" x2="400" y2="308" stroke="#6E675C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <path d="M 650 345 L 700 345 L 700 125 L 650 125" fill="none" stroke="#6E675C" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="712" y="240" font-family="monospace" font-size="18" fill="#2B2823">no</text>
+
+  <text x="400" y="420" font-family="monospace" font-size="20" font-weight="bold" fill="#2B2823" text-anchor="middle">yes: that address is the kernel base</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="470" fill="#F4F1E8"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">struct cred</text>
+
+  <!-- Band 1: zeroed -->
+  <rect x="40" y="70" width="720" height="110" rx="6" fill="#D07E74" fill-opacity="0.35" stroke="#D07E74" stroke-width="2"/>
+  <text x="64" y="112" font-family="monospace" font-size="17" font-weight="bold" fill="#2B2823">zeroed: uid, gid, suid, sgid, euid, egid,</text>
+  <text x="64" y="142" font-family="monospace" font-size="17" fill="#2B2823">fsuid, fsgid (offsets 8 to 39)</text>
+
+  <!-- Band 2: set to all ones -->
+  <rect x="40" y="196" width="720" height="110" rx="6" fill="#D0B378" fill-opacity="0.35" stroke="#D0B378" stroke-width="2"/>
+  <text x="64" y="238" font-family="monospace" font-size="17" font-weight="bold" fill="#2B2823">set to all ones: cap_inheritable,</text>
+  <text x="64" y="268" font-family="monospace" font-size="17" fill="#2B2823">cap_permitted, cap_effective (offsets 48 to 64)</text>
+
+  <!-- Band 3: untouched -->
+  <rect x="40" y="322" width="720" height="110" rx="6" fill="#8A9FC0" fill-opacity="0.35" stroke="#8A9FC0" stroke-width="2"/>
+  <text x="64" y="364" font-family="monospace" font-size="17" font-weight="bold" fill="#2B2823">untouched: usage, securebits, cap_bset</text>
+  <text x="64" y="394" font-family="monospace" font-size="17" fill="#2B2823">and the rest</text>
+</svg>

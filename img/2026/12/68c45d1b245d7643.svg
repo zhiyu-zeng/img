@@ -1,0 +1,46 @@
+<svg viewBox="0 0 800 530" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="530" fill="#F4F1E8"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">AARCH64 LEVEL-3 PAGE DESCRIPTOR</text>
+
+  <!-- Big hex value -->
+  <text x="40" y="104" font-family="monospace" font-size="28" font-weight="bold" fill="#2B2823">0x0060000000000f43</text>
+
+  <!-- Field 1: PXN / UXN -->
+  <rect x="40" y="140" width="720" height="46" rx="6" fill="#D07E74" fill-opacity="0.35" stroke="#D07E74" stroke-width="2"/>
+  <text x="60" y="169" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 54:53</text>
+  <text x="250" y="169" font-family="monospace" font-size="16" fill="#2B2823">11</text>
+  <text x="330" y="169" font-family="monospace" font-size="16" fill="#2B2823">no execute: PXN UXN</text>
+
+  <!-- Field 2: output address -->
+  <rect x="40" y="204" width="720" height="46" rx="6" fill="#8A9FC0" fill-opacity="0.35" stroke="#8A9FC0" stroke-width="2"/>
+  <text x="60" y="233" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 47:12</text>
+  <text x="250" y="233" font-family="monospace" font-size="16" fill="#2B2823">0</text>
+  <text x="330" y="233" font-family="monospace" font-size="16" fill="#2B2823">output address, OR-ed in later</text>
+
+  <!-- Field 3: shareable + AF + nG -->
+  <rect x="40" y="268" width="720" height="46" rx="6" fill="#5FA0A4" fill-opacity="0.35" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="60" y="297" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 11:8</text>
+  <text x="250" y="297" font-family="monospace" font-size="16" fill="#2B2823">1111</text>
+  <text x="330" y="297" font-family="monospace" font-size="16" fill="#2B2823">shareable + AF + nG</text>
+
+  <!-- Field 4: EL0 access, writable -->
+  <rect x="40" y="332" width="720" height="46" rx="6" fill="#AE97CD" fill-opacity="0.35" stroke="#AE97CD" stroke-width="2"/>
+  <text x="60" y="361" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 7:6</text>
+  <text x="250" y="361" font-family="monospace" font-size="16" fill="#2B2823">01</text>
+  <text x="330" y="361" font-family="monospace" font-size="16" fill="#2B2823">EL0 access, writable</text>
+
+  <!-- Field 5: memory type -->
+  <rect x="40" y="396" width="720" height="46" rx="6" fill="#D0B378" fill-opacity="0.35" stroke="#D0B378" stroke-width="2"/>
+  <text x="60" y="425" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 4:2</text>
+  <text x="250" y="425" font-family="monospace" font-size="16" fill="#2B2823">000</text>
+  <text x="330" y="425" font-family="monospace" font-size="16" fill="#2B2823">memory type 0</text>
+
+  <!-- Field 6: valid + page -->
+  <rect x="40" y="460" width="720" height="46" rx="6" fill="#97B36E" fill-opacity="0.35" stroke="#97B36E" stroke-width="2"/>
+  <text x="60" y="489" font-family="monospace" font-size="16" font-weight="bold" fill="#2B2823">bits 1:0</text>
+  <text x="250" y="489" font-family="monospace" font-size="16" fill="#2B2823">11</text>
+  <text x="330" y="489" font-family="monospace" font-size="16" fill="#2B2823">valid + page</text>
+</svg>

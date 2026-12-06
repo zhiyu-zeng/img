@@ -1,0 +1,72 @@
+<svg viewBox="0 0 800 740" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D0B378"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="740" fill="#F4F1E8"/>
+
+  <!-- Title -->
+  <text x="40" y="40" font-family="monospace" font-size="14" font-weight="bold" fill="#2B2823">selinux check on file open</text>
+  <text x="300" y="40" font-family="monospace" font-size="12" fill="#9E9B93">[ 06 ]</text>
+
+  <!-- Call chain -->
+  <g fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1.5">
+    <rect x="100" y="70" width="360" height="40"/>
+    <rect x="100" y="130" width="360" height="40"/>
+    <rect x="100" y="190" width="360" height="40"/>
+    <rect x="100" y="250" width="360" height="40"/>
+    <rect x="100" y="310" width="360" height="40"/>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#2B2823" text-anchor="middle">
+    <text x="280" y="94">open(2) on flag path</text>
+    <text x="280" y="154">security_file_open / security_inode_permission</text>
+    <text x="280" y="214">avc_has_perm</text>
+    <text x="280" y="274">avc_has_perm_noaudit</text>
+    <text x="280" y="334">avc_denied</text>
+  </g>
+  <g stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="280" y1="110" x2="280" y2="128"/>
+    <line x1="280" y1="170" x2="280" y2="188"/>
+    <line x1="280" y1="230" x2="280" y2="248"/>
+    <line x1="280" y1="290" x2="280" y2="308"/>
+    <line x1="280" y1="350" x2="280" y2="418"/>
+  </g>
+
+  <!-- Decision: selinux_state.enforcing -->
+  <polygon points="280,420 430,470 280,520 130,470" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="280" y="466" font-family="monospace" font-size="10" font-weight="bold" fill="#2B2823" text-anchor="middle">selinux_state.enforcing</text>
+  <text x="280" y="482" font-family="monospace" font-size="9" fill="#6E675C" text-anchor="middle">ldrb w4 ; tst w4,#0xff ; b.eq</text>
+
+  <!-- Branch 1: enforcing != 0 -> denied -->
+  <line x1="130" y1="470" x2="130" y2="578" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="138" y="540" font-family="monospace" font-size="10" fill="#6E675C">!= 0 (enforcing)</text>
+  <rect x="40" y="580" width="180" height="50" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="130" y="602" font-family="monospace" font-size="11" font-weight="bold" fill="#D07E74" text-anchor="middle">-EACCES</text>
+  <text x="130" y="619" font-family="monospace" font-size="10" fill="#6E675C" text-anchor="middle">denied</text>
+  <text x="130" y="650" font-family="monospace" font-size="9" fill="#9E9B93" text-anchor="middle">no permissive flag set</text>
+
+  <!-- Branch 2: enforcing == 0 -> grant -->
+  <path d="M280,520 V545 H420 V578" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="288" y="538" font-family="monospace" font-size="10" fill="#6E675C">== 0 (permissive)</text>
+  <rect x="330" y="580" width="180" height="50" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <text x="420" y="602" font-family="monospace" font-size="11" font-weight="bold" fill="#97B36E" text-anchor="middle">return 0</text>
+  <text x="420" y="619" font-family="monospace" font-size="10" fill="#6E675C" text-anchor="middle">granted</text>
+  <text x="420" y="650" font-family="monospace" font-size="9" fill="#9E9B93" text-anchor="middle">audit still logged by caller</text>
+
+  <!-- Exploit write -->
+  <rect x="500" y="430" width="270" height="80" fill="#FBF9F3" stroke="#D0B378" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="515" y="450" font-family="monospace" font-size="11" font-weight="bold" fill="#2B2823">EXPLOIT: single write</text>
+  <text x="515" y="466" font-family="monospace" font-size="10" fill="#6E675C">VA 0xffffffc081b32fa0</text>
+  <text x="515" y="482" font-family="monospace" font-size="10" fill="#6E675C">byte 0 of selinux_state &lt;- 0x00</text>
+  <text x="515" y="498" font-family="monospace" font-size="10" fill="#6E675C">phys = phys_base + 0x1b32fa0</text>
+  <line x1="500" y1="470" x2="434" y2="470" stroke="#D0B378" stroke-width="2" marker-end="url(#arrow-gold)"/>
+
+  <!-- Bottom note -->
+  <text x="400" y="705" font-family="monospace" font-size="10" fill="#9E9B93" text-anchor="middle">after the write, enforcing == 0 and every later AVC check takes the grant branch</text>
+</svg>

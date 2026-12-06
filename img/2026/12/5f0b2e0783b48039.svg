@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6E675C"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" fill="#F4F1E8"/>
+
+  <text x="40" y="50" font-family="monospace" font-size="22" font-weight="bold" fill="#2B2823">The window in the page table</text>
+
+  <rect x="40" y="110" width="200" height="110" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="140" y="172" font-family="monospace" font-size="18" fill="#6E675C" text-anchor="middle">zero</text>
+
+  <rect x="260" y="110" width="280" height="110" fill="#5FA0A4" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="400" y="160" font-family="monospace" font-size="20" font-weight="bold" fill="#FBF9F3" text-anchor="middle">30 writable entries</text>
+  <text x="400" y="192" font-family="monospace" font-size="18" fill="#FBF9F3" text-anchor="middle">= the window</text>
+
+  <rect x="560" y="110" width="200" height="110" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="660" y="172" font-family="monospace" font-size="18" fill="#6E675C" text-anchor="middle">zero</text>
+
+  <line x1="400" y1="250" x2="400" y2="290" stroke="#6E675C" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="330" font-family="monospace" font-size="18" fill="#2B2823" text-anchor="middle">each entry = one page we can read and write</text>
+</svg>

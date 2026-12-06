@@ -1,0 +1,40 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="300" fill="#F4F1E8"/>
+
+  <!-- Title -->
+  <text x="40" y="50" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">CROSS-CACHE RECLAIM</text>
+
+  <!-- Box 1 -->
+  <rect x="8" y="100" width="172" height="120" rx="6" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="94" y="159" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">16 objects in</text>
+  <text x="94" y="181" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">one slab page</text>
+
+  <!-- Box 2 -->
+  <rect x="212" y="100" width="172" height="120" rx="6" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="298" y="159" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">all objects</text>
+  <text x="298" y="181" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">freed</text>
+
+  <!-- Box 3 -->
+  <rect x="416" y="100" width="172" height="120" rx="6" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="502" y="149" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">page goes back</text>
+  <text x="502" y="171" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">to the allocator,</text>
+  <text x="502" y="193" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">to the top of the</text>
+  <text x="502" y="215" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">CPU's free list</text>
+
+  <!-- Box 4 -->
+  <rect x="620" y="100" width="172" height="120" rx="6" fill="#FBF9F3" stroke="#AE97CD" stroke-width="2"/>
+  <text x="706" y="159" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">same page reused</text>
+  <text x="706" y="181" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">as a page table</text>
+
+  <!-- Arrows -->
+  <path d="M184 160 L208 160" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M388 160 L412 160" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M592 160 L616 160" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

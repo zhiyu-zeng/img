@@ -1,0 +1,29 @@
+<svg viewBox="0 0 800 490" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="490" fill="#F4F1E8"/>
+
+  <!-- Title -->
+  <text x="40" y="44" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">vector_t: one object, 256 bytes</text>
+
+  <!-- Block 1: destructor -->
+  <rect x="240" y="84" width="360" height="60" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="262" y="121" font-family="monospace" font-size="18" fill="#2B2823">destructor</text>
+  <text x="222" y="121" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="end">0x00</text>
+
+  <!-- Block 2: inuse -->
+  <rect x="240" y="160" width="360" height="60" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="262" y="197" font-family="monospace" font-size="18" fill="#2B2823">inuse</text>
+  <text x="222" y="197" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="end">0x08</text>
+
+  <!-- Block 3: vec[0] to vec[29] -->
+  <rect x="240" y="236" width="360" height="124" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="262" y="276" font-family="monospace" font-size="18" fill="#2B2823">vec[0] to vec[29]:</text>
+  <text x="262" y="304" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">writable by UPDATE</text>
+  <text x="222" y="276" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="end">0x10</text>
+  <text x="222" y="356" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="end">0xFF</text>
+
+  <!-- Block 4: note -->
+  <rect x="240" y="392" width="360" height="76" fill="#FBF9F3" stroke="#D07E74" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="262" y="424" font-family="monospace" font-size="15" fill="#2B2823">after a failed copy, the table</text>
+  <text x="262" y="450" font-family="monospace" font-size="15" fill="#2B2823">still points to the freed object</text>
+</svg>
