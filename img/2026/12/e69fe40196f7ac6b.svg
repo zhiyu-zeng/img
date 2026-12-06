@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="14" font-weight="bold" fill="#2B2823">splice_folio_into_pipe</text>
+  <text x="300" y="40" font-size="12" fill="#9E9B93">[ mm/filemap.c ]</text>
+
+  <!-- before -->
+  <text x="40" y="78" font-size="12" fill="#6E675C">before</text>
+  <rect x="40" y="90" width="340" height="290" fill="none" stroke="#B3AB9B" stroke-width="1"/>
+  <rect x="60" y="110" width="300" height="70" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <text x="75" y="134" font-size="11" fill="#2B2823">*buf = (struct pipe_buffer){ops, page,</text>
+  <text x="75" y="154" font-size="11" fill="#2B2823">offset, len}</text>
+  <line x1="210" y1="180" x2="210" y2="232" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="60" y="236" width="300" height="60" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="210" y="271" font-size="11" text-anchor="middle" fill="#2B2823">flags = 0, private = 0</text>
+
+  <!-- after -->
+  <text x="420" y="78" font-size="12" fill="#6E675C">after patch</text>
+  <rect x="420" y="90" width="340" height="290" fill="none" stroke="#B3AB9B" stroke-width="1"/>
+  <rect x="440" y="110" width="300" height="110" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <text x="458" y="138" font-size="11" fill="#2B2823">buf-&gt;ops = ops</text>
+  <text x="458" y="160" font-size="11" fill="#2B2823">buf-&gt;page = page</text>
+  <text x="458" y="182" font-size="11" fill="#2B2823">buf-&gt;offset = offset</text>
+  <text x="458" y="204" font-size="11" fill="#2B2823">buf-&gt;len = len</text>
+  <rect x="440" y="240" width="300" height="60" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="590" y="275" font-size="11" text-anchor="middle" fill="#2B2823">flags, private: untouched</text>
+
+  <text x="400" y="400" font-size="10" text-anchor="middle" fill="#9E9B93">the patch assigns the four fields and leaves flags alone</text>
+</svg>

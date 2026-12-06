@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="14" font-weight="bold" fill="#2B2823">splice offset</text>
+  <text x="190" y="40" font-size="12" fill="#9E9B93">[ busybox file ]</text>
+
+  <!-- byte X-1 (teal) -->
+  <rect x="170" y="80" width="460" height="40" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="400" y="105" font-size="12" text-anchor="middle" fill="#2B2823">byte X-1 (one byte)</text>
+  <line x1="400" y1="120" x2="400" y2="150" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- buf fields -->
+  <rect x="170" y="150" width="460" height="60" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <text x="400" y="176" font-size="11" text-anchor="middle" fill="#2B2823">buf.offset = (X-1) mod 4096</text>
+  <text x="400" y="196" font-size="11" text-anchor="middle" fill="#2B2823">buf.len = 1</text>
+  <line x1="400" y1="210" x2="400" y2="240" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- write start (green) -->
+  <rect x="170" y="240" width="460" height="50" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <text x="400" y="262" font-size="11" text-anchor="middle" fill="#2B2823">write() starts at buf.offset + buf.len =</text>
+  <text x="400" y="279" font-size="11" text-anchor="middle" fill="#2B2823">X mod 4096</text>
+
+  <text x="400" y="330" font-size="10" text-anchor="middle" fill="#9E9B93">valid when X mod 4096 is not 0 and the payload fits in the page</text>
+</svg>

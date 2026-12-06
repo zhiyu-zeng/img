@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+  </defs>
+  <rect width="800" height="580" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="14" font-weight="bold" fill="#2B2823">from the end of /init to the shellcode</text>
+  <text x="430" y="40" font-size="12" fill="#9E9B93">[ running as root ]</text>
+
+  <!-- step 1 -->
+  <rect x="60" y="80" width="680" height="50" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <circle cx="90" cy="105" r="16" fill="#5FA0A4"/>
+  <text x="90" y="110" font-size="12" text-anchor="middle" fill="#2B2823">1</text>
+  <text x="125" y="110" font-size="12" fill="#2B2823">/init (PID 1, root) runs setsid cttyhack setuidgid 1000 /bin/sh</text>
+  <line x1="90" y1="130" x2="90" y2="146" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 2 -->
+  <rect x="60" y="146" width="680" height="50" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <circle cx="90" cy="171" r="16" fill="#5FA0A4"/>
+  <text x="90" y="176" font-size="12" text-anchor="middle" fill="#2B2823">2</text>
+  <text x="125" y="176" font-size="12" fill="#2B2823">uid 1000 shell: exploit writes trampoline and shellcode</text>
+  <line x1="90" y1="196" x2="90" y2="212" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 3 -->
+  <rect x="60" y="212" width="680" height="50" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <circle cx="90" cy="237" r="16" fill="#5FA0A4"/>
+  <text x="90" y="242" font-size="12" text-anchor="middle" fill="#2B2823">3</text>
+  <text x="125" y="242" font-size="12" fill="#2B2823">Ctrl-D: script continues</text>
+  <line x1="90" y1="262" x2="90" y2="278" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 4 -->
+  <rect x="60" y="278" width="680" height="50" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="1"/>
+  <circle cx="90" cy="303" r="16" fill="#5FA0A4"/>
+  <text x="90" y="308" font-size="12" text-anchor="middle" fill="#2B2823">4</text>
+  <text x="125" y="308" font-size="12" fill="#2B2823">poweroff -d 1 -n -f (root)</text>
+  <line x1="90" y1="328" x2="90" y2="344" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 5 (red) -->
+  <rect x="60" y="344" width="680" height="50" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <circle cx="90" cy="369" r="16" fill="#D07E74"/>
+  <text x="90" y="374" font-size="12" text-anchor="middle" fill="#2B2823">5</text>
+  <text x="125" y="374" font-size="12" fill="#2B2823">applet calls reboot wrapper at 0x48bf90</text>
+  <line x1="90" y1="394" x2="90" y2="410" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 6 (red) -->
+  <rect x="60" y="410" width="680" height="50" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <circle cx="90" cy="435" r="16" fill="#D07E74"/>
+  <text x="90" y="440" font-size="12" text-anchor="middle" fill="#2B2823">6</text>
+  <text x="125" y="440" font-size="12" fill="#2B2823">trampoline jumps to 0x5df693</text>
+  <line x1="90" y1="460" x2="90" y2="476" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- step 7 (green, end) -->
+  <rect x="60" y="476" width="680" height="50" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <circle cx="90" cy="501" r="16" fill="#97B36E"/>
+  <text x="90" y="506" font-size="12" text-anchor="middle" fill="#2B2823">7</text>
+  <text x="125" y="506" font-size="12" fill="#2B2823">shellcode: execve(/bin///sh) as root</text>
+</svg>
