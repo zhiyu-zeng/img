@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="345" viewBox="0 0 900 345" font-family="Helvetica,Arial,sans-serif">
+<title>Contiguity is checked under the map lock, then used after the lock is released</title>
+<desc>The query at vm_pageout.c:6721-6725 sets UPL_PHYS_CONTIG and unlocks, and vm_map_get_upl at vfs_cluster.c:3141 uses the flag with no lock held.</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<!-- lanes -->
+<rect class="ln" x="20" y="40" width="880" height="120"/>
+<text class="lane" x="28" y="58">CHECK</text>
+<rect class="ln" x="20" y="176" width="880" height="120"/>
+<text class="lane" x="28" y="194">USE</text>
+
+<!-- unlocked window, spanning both lanes -->
+<rect class="win" x="290" y="30" width="90" height="262"/>
+<line class="edge" x1="290" y1="30" x2="290" y2="292"/>
+<line class="edge" x1="380" y1="30" x2="380" y2="292"/>
+<text class="yw" x="335" y="22" text-anchor="middle">unlocked window</text>
+
+<!-- CHECK: query -->
+<rect class="b" x="40" y="60" width="220" height="92"/>
+<text class="t" x="50" y="78">query</text>
+<text class="m" x="50" y="97">UPL_PHYS_CONTIG</text>
+<text class="y" x="50" y="115">returns "contiguous" for the object</text>
+<text class="y" x="50" y="135">vm_pageout.c:6721-6725</text>
+
+<!-- USE: create page list -->
+<rect class="b" x="420" y="196" width="220" height="92"/>
+<text class="t" x="430" y="214">create page list</text>
+<text class="m" x="430" y="233">vm_map_get_upl</text>
+<text class="y" x="430" y="251">builds the page list</text>
+<text class="y" x="430" y="271">vfs_cluster.c:3141</text>
+
+<!-- USE: page-0 base -->
+<rect class="b" x="670" y="196" width="220" height="92"/>
+<text class="t" x="680" y="214">page-0 base</text>
+<text class="m" x="680" y="233">upl_phys_page(pl, 0)</text>
+<text class="y" x="680" y="251">base from first page only</text>
+<text class="y" x="680" y="271">vfs_cluster.c:3166</text>
+
+<!-- flag carried from CHECK to USE -->
+<path class="a" d="M 150 152 L 150 242 L 420 242"/>
+<text class="y" x="40" y="258">only the integer survives</text>
+
+<!-- legend -->
+<rect class="b" x="20" y="308" width="18" height="12"/>
+<text class="y" x="44" y="318">box</text>
+<rect class="win" x="110" y="308" width="18" height="12"/>
+<text class="y" x="134" y="318">map lock not held</text>
+
+<!-- caption -->
+<text class="y" x="20" y="336">Contiguity is checked under lock, then used after the lock is released.</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Helvetica,Arial,sans-serif">
+<title>The write path picks one strategy from a single object-type answer.</title>
+<desc>Strategy selection trusts one query of phys_contiguous, and the contiguous branch takes its base from page 0 (vfs_cluster.c:2545, 5655-5674, 2557-2561, 3166).</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<!-- edges -->
+<path class="a" d="M380,84 L380,106"/>
+<path class="a" d="M380,170 L380,194"/>
+<text class="y" x="392" y="186">yes</text>
+<path class="a" d="M380,238 L380,262"/>
+<path class="a" d="M220,292 L190,292"/>
+<text class="y" x="205" y="286" text-anchor="middle">yes</text>
+<path class="a" d="M540,292 L570,292"/>
+<text class="y" x="555" y="286" text-anchor="middle">no</text>
+<path class="a" d="M540,138 L650,138 L650,262"/>
+<text class="y" x="592" y="132" text-anchor="middle">no</text>
+
+<!-- write entry -->
+<rect class="b" x="280" y="36" width="200" height="48"/>
+<text class="t" x="292" y="52">Write entry</text>
+<text class="y" x="468" y="52" text-anchor="end">c:2505</text>
+<text class="m" x="292" y="72">cluster_write_ext</text>
+
+<!-- NOCACHE / NODIRECT gate -->
+<polygon class="as" style="marker-end:none" points="380,106 540,138 380,170 220,138"/>
+<text class="y" x="380" y="134" text-anchor="middle">NOCACHE set, NODIRECT clear,</text>
+<text class="y" x="380" y="148" text-anchor="middle">user buffer?</text>
+<text class="y" x="530" y="100" text-anchor="end">c:2545</text>
+
+<!-- query object type -->
+<rect class="b" x="260" y="194" width="240" height="44"/>
+<text class="t" x="272" y="210">Query object type</text>
+<text class="y" x="488" y="210" text-anchor="end">c:5655-5662</text>
+<text class="m" x="272" y="228">cluster_io_type</text>
+
+<!-- object contiguous? -->
+<polygon class="as" style="marker-end:none" points="380,262 540,292 380,322 220,292"/>
+<text class="y" x="380" y="288" text-anchor="middle">object contiguous?</text>
+<text class="m" x="380" y="304" text-anchor="middle">UPL_PHYS_CONTIG</text>
+<text class="y" x="530" y="266" text-anchor="end">c:5672</text>
+
+<!-- contiguous (highlight) -->
+<rect class="hi" x="20" y="262" width="170" height="60"/>
+<text class="t" x="32" y="278">contiguous</text>
+<text class="y" x="178" y="278" text-anchor="end">c:3166</text>
+<text class="m" x="32" y="296">cluster_write_contig</text>
+<text class="y" x="32" y="312">base from page 0</text>
+
+<!-- cached copy or direct -->
+<rect class="b" x="570" y="262" width="170" height="60"/>
+<text class="t" x="582" y="278">Cached or direct</text>
+<text class="y" x="728" y="278" text-anchor="end">c:5674</text>
+<text class="y" x="582" y="296">zero-fill c:2557-2561</text>
+<text class="m" x="582" y="312">IO_DIRECT / IO_COPY</text>
+
+<!-- legend -->
+<rect class="b" x="20" y="342" width="18" height="12"/>
+<text class="y" x="44" y="352">step</text>
+<rect class="hi" x="100" y="342" width="18" height="12"/>
+<text class="y" x="124" y="352">highlight</text>
+<rect class="as" x="200" y="342" width="18" height="12"/>
+<text class="y" x="224" y="352">decision</text>
+<text class="y" x="740" y="352" text-anchor="end">bsd/vfs/vfs_cluster.c</text>
+
+<!-- caption -->
+<text class="y" x="20" y="384">The write path picks a strategy once, from a single object-type answer.</text>
+</svg>
