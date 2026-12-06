@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400" font-family="Helvetica,Arial,sans-serif">
+<title>Contiguous UPL sets UPL_DEVICE_MEMORY, records the top page, and fills only entry 0.</title>
+<desc>Device flag set at osfmk/vm/vm_pageout.c:9346 and only entry 0 filled at vm_pageout.c:9350-9352, struct upl at vm_pageout.h:402.</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<rect class="b" x="30" y="52" width="400" height="278"/>
+<text class="t" x="46" y="72">struct upl</text>
+<text class="y" x="414" y="72" text-anchor="end">vm_pageout.h:402</text>
+
+<rect class="b" x="46" y="80" width="368" height="44"/>
+<text class="m" x="58" y="102">flags</text>
+<rect class="hi" x="190" y="82" width="140" height="26"/>
+<text class="m" x="260" y="99" text-anchor="middle">UPL_DEVICE_MEMORY</text>
+<text class="y" x="190" y="121">set at vm_pageout.c:9346</text>
+
+<rect class="b" x="46" y="132" width="368" height="36"/>
+<text class="m" x="58" y="154">highest_page</text>
+<text class="y" x="200" y="154">top frame of requested range</text>
+
+<text class="m" x="58" y="190">page_list[]</text>
+<rect class="b" x="58" y="198" width="356" height="34"/>
+<text class="m" x="70" y="219">page_list[0]</text>
+<text class="y" x="200" y="219">device = TRUE, only filled entry</text>
+<rect class="bulk" x="58" y="240" width="356" height="34"/>
+<text class="m" x="70" y="261">page_list[1..N]</text>
+<text class="y" x="200" y="261">zeroed, not device pages</text>
+<rect class="bulk" x="58" y="282" width="356" height="32" stroke-dasharray="5 3"/>
+<text class="m" x="70" y="302">page N = P0 + N</text>
+<text class="y" x="200" y="302">not stored, assumed from contiguity</text>
+
+<rect class="b" x="470" y="194" width="170" height="42"/>
+<text class="t" x="482" y="210">Fill step</text>
+<text class="m" x="482" y="226">vm_pageout.c:9350-9352</text>
+<path class="a" d="M470,215 L416,215"/>
+
+<rect class="b" x="30" y="350" width="14" height="14"/>
+<text class="y" x="50" y="361">structure</text>
+<rect class="hi" x="130" y="350" width="14" height="14"/>
+<text class="y" x="150" y="361">highlighted flag</text>
+<rect class="bulk" x="270" y="350" width="14" height="14"/>
+<text class="y" x="290" y="361">neutral, empty</text>
+
+<text class="y" x="30" y="386">Contiguous UPL: device flag set, top page recorded, only entry 0 filled.</text>
+</svg>

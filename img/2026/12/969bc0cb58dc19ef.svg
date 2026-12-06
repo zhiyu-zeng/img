@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" font-family="Helvetica,Arial,sans-serif">
+<title>Four adjacent virtual pages map to four frames scattered in physical RAM</title>
+<desc>Each virtual page is mapped on its own, so the in-use frames need not be adjacent; page size 0x4000 per osfmk/mach/arm/vm_param.h:67-72.</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<text x="30" y="30" class="h">Virtual range</text>
+<text x="830" y="30" class="y" text-anchor="end">osfmk/mach/arm/vm_param.h:67-72</text>
+
+<rect x="250" y="56" width="100" height="44" class="b"/>
+<rect x="350" y="56" width="100" height="44" class="b"/>
+<rect x="450" y="56" width="100" height="44" class="b"/>
+<rect x="550" y="56" width="100" height="44" class="b"/>
+<text x="300" y="83" class="m" text-anchor="middle">VA+0x0000</text>
+<text x="400" y="83" class="m" text-anchor="middle">VA+0x4000</text>
+<text x="500" y="83" class="m" text-anchor="middle">VA+0x8000</text>
+<text x="600" y="83" class="m" text-anchor="middle">VA+0xC000</text>
+
+<text x="30" y="150" class="y">maps to</text>
+<line x1="300" y1="102" x2="572" y2="196" class="a"/>
+<line x1="400" y1="102" x2="172" y2="196" class="a"/>
+<line x1="500" y1="102" x2="772" y2="196" class="a"/>
+<line x1="600" y1="102" x2="472" y2="196" class="a"/>
+
+<text x="30" y="188" class="h">Physical RAM</text>
+<rect x="30" y="200" width="84" height="50" class="bulk"/>
+<rect x="130" y="200" width="84" height="50" class="hi"/>
+<rect x="230" y="200" width="84" height="50" class="bulk"/>
+<rect x="330" y="200" width="84" height="50" class="bulk"/>
+<rect x="430" y="200" width="84" height="50" class="hi"/>
+<rect x="530" y="200" width="84" height="50" class="hi"/>
+<rect x="630" y="200" width="84" height="50" class="bulk"/>
+<rect x="730" y="200" width="84" height="50" class="hi"/>
+<text x="72" y="229" class="t" text-anchor="middle">unused frame</text>
+<text x="172" y="229" class="t" text-anchor="middle">frame in use</text>
+<text x="272" y="229" class="t" text-anchor="middle">unused frame</text>
+<text x="372" y="229" class="t" text-anchor="middle">unused frame</text>
+<text x="472" y="229" class="t" text-anchor="middle">frame in use</text>
+<text x="572" y="229" class="t" text-anchor="middle">frame in use</text>
+<text x="672" y="229" class="t" text-anchor="middle">unused frame</text>
+<text x="772" y="229" class="t" text-anchor="middle">frame in use</text>
+
+<text x="30" y="290" class="m">page size 0x4000</text>
+
+<rect x="30" y="310" width="18" height="14" class="b"/>
+<text x="56" y="322" class="y">virtual</text>
+<rect x="130" y="310" width="18" height="14" class="hi"/>
+<text x="156" y="322" class="y">in use</text>
+<rect x="230" y="310" width="18" height="14" class="bulk"/>
+<text x="256" y="322" class="y">unused</text>
+
+<text x="30" y="366" class="y">Four adjacent virtual pages map to four frames scattered in RAM.</text>
+</svg>

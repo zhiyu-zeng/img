@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="416" viewBox="0 0 840 416" font-family="Helvetica,Arial,sans-serif">
+<title>A vm_map reaches its pages through entries that point to vm_objects.</title>
+<desc>vm_map holds the lck_rw_t lock and hdr (vm_map.h:549-551), and VME_OBJECT leads to the vm_object that owns the pages (vm_object.h:142, 156).</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<!-- vm_map container -->
+<rect class="ln" x="20" y="20" width="800" height="212"/>
+<text class="t" x="36" y="40">vm_map</text>
+<text class="y" x="804" y="40" text-anchor="end">osfmk/vm/vm_map.h:549-551</text>
+
+<!-- map lock (highlight) -->
+<rect class="hi" x="40" y="56" width="200" height="40"/>
+<text class="t" x="52" y="74">map lock</text>
+<text class="m" x="52" y="88">lck_rw_t</text>
+<text class="y" x="228" y="74" text-anchor="end">vm_map.h:550</text>
+
+<!-- circular list closure via hdr -->
+<path class="a" d="M700,124 V110 H120 V124"/>
+<text class="y" x="300" y="104">circular via hdr</text>
+
+<!-- list sentinel -->
+<rect class="bulk" x="40" y="124" width="160" height="44"/>
+<text class="t" x="52" y="142">hdr</text>
+<text class="y" x="52" y="158">list sentinel</text>
+
+<!-- entry 1 -->
+<rect class="b" x="280" y="124" width="200" height="44"/>
+<text class="t" x="292" y="142">vm_map_entry</text>
+<text class="y" x="472" y="142" text-anchor="end">vm_map.h:236</text>
+<text class="m" x="292" y="158">vme_start..vme_end</text>
+
+<!-- entry 2 -->
+<rect class="b" x="600" y="124" width="200" height="44"/>
+<text class="t" x="612" y="142">vm_map_entry</text>
+<text class="m" x="612" y="158">vme_start..vme_end</text>
+
+<!-- list links -->
+<path class="a" d="M200,146 H280"/>
+<text class="m" x="206" y="140">vme_next</text>
+<path class="a" d="M480,146 H600"/>
+<text class="m" x="486" y="140">vme_next</text>
+
+<!-- VME_OBJECT pointers -->
+<path class="a" d="M380,168 V250"/>
+<text class="m" x="388" y="212">VME_OBJECT</text>
+<text class="y" x="388" y="226">vm_map.h:384</text>
+<path class="a" d="M700,168 V250"/>
+
+<!-- vm_object 1 -->
+<rect class="b" x="280" y="250" width="200" height="108"/>
+<text class="t" x="292" y="268">vm_object</text>
+<text class="y" x="472" y="268" text-anchor="end">vm_object.h:142</text>
+<text class="m" x="292" y="286">memq</text>
+<text class="y" x="472" y="286" text-anchor="end">vm_object.h:156</text>
+<rect class="bulk" x="292" y="294" width="28" height="22"/>
+<rect class="bulk" x="328" y="294" width="28" height="22"/>
+<rect class="bulk" x="364" y="294" width="28" height="22"/>
+<rect class="bulk" x="400" y="294" width="28" height="22"/>
+<text class="y" x="292" y="338">resident pages</text>
+
+<!-- vm_object 2 -->
+<rect class="b" x="600" y="250" width="200" height="108"/>
+<text class="t" x="612" y="268">vm_object</text>
+<text class="m" x="612" y="286">memq</text>
+<rect class="bulk" x="612" y="294" width="28" height="22"/>
+<rect class="bulk" x="648" y="294" width="28" height="22"/>
+<rect class="bulk" x="684" y="294" width="28" height="22"/>
+<rect class="bulk" x="720" y="294" width="28" height="22"/>
+<text class="y" x="612" y="338">resident pages</text>
+
+<!-- legend -->
+<rect class="b" x="20" y="370" width="16" height="12"/>
+<text class="y" x="42" y="380">structure</text>
+<rect class="hi" x="130" y="370" width="16" height="12"/>
+<text class="y" x="152" y="380">highlight</text>
+
+<!-- caption -->
+<text class="y" x="20" y="404">Entries point to objects, and objects own the resident pages.</text>
+</svg>
