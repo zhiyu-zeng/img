@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" font-family="Helvetica,Arial,sans-serif">
+<title>The inpcb carries a generation counter, a socket back pointer and a filter pointer at +0x148</title>
+<desc>One inpcb holds inp_gencnt at +0x78 and in6p_icmp6filt at +0x148, per in_pcb.h:155-224; the filter pointer is the word the exploit rewrites.</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<!-- struct socket -->
+<rect class="bulk" x="30" y="60" width="200" height="60"/>
+<text class="t" x="42" y="80">struct socket</text>
+<text class="y" x="42" y="100">socket object, reached via so_pcb</text>
+
+<!-- so_pcb arrow: socket to inpcb -->
+<line class="a" x1="230" y1="90" x2="279" y2="90"/>
+<text class="m" x="236" y="84">so_pcb</text>
+
+<!-- struct inpcb -->
+<rect class="b" x="280" y="34" width="450" height="248"/>
+<text class="t" x="292" y="52">struct inpcb</text>
+<text class="y" x="718" y="52" text-anchor="end">in_pcb.h:155-224</text>
+
+<!-- row 1 -->
+<rect class="b" x="296" y="66" width="418" height="36"/>
+<text class="m" x="306" y="88">+0x20</text>
+<text class="m" x="360" y="88">inp_list</text>
+<text class="y" x="458" y="88">list link, new PCBs at head</text>
+
+<!-- row 2 -->
+<rect class="b" x="296" y="108" width="418" height="36"/>
+<text class="m" x="306" y="130">+0x40</text>
+<text class="m" x="360" y="130">inp_socket</text>
+<text class="y" x="458" y="130">back pointer to the socket</text>
+
+<!-- row 3 -->
+<rect class="b" x="296" y="150" width="418" height="36"/>
+<text class="m" x="306" y="172">+0x78</text>
+<text class="m" x="360" y="172">inp_gencnt</text>
+<text class="y" x="458" y="172">generation counter, set at insertion</text>
+
+<!-- row 4: highlighted filter pointer -->
+<rect class="hi" x="296" y="192" width="418" height="36"/>
+<text class="m" x="306" y="214">+0x148</text>
+<text class="m" x="360" y="214">in6p_icmp6filt</text>
+<text class="y" x="458" y="214">filter pointer, rewritten by the exploit</text>
+
+<!-- row 5 -->
+<rect class="b" x="296" y="234" width="418" height="36"/>
+<text class="m" x="306" y="256">+0x150</text>
+<text class="m" x="360" y="256">inp6_cksum</text>
+<text class="y" x="458" y="256">cksum -1, hops -1, zero pad</text>
+
+<!-- filter buffer, allocated apart -->
+<rect class="as" x="30" y="300" width="220" height="44"/>
+<text class="t" x="42" y="318">filter buffer</text>
+<text class="y" x="42" y="336">32-byte icmp6_filter, allocated apart</text>
+
+<!-- filter arrow: inpcb pointer to buffer -->
+<path class="a" d="M296,210 L268,210 L268,322 L251,322"/>
+
+<!-- legend -->
+<rect class="b" x="30" y="362" width="14" height="14"/>
+<text class="y" x="50" y="374">structure</text>
+<rect class="hi" x="130" y="362" width="14" height="14"/>
+<text class="y" x="150" y="374">rewritten word</text>
+<rect class="as" x="280" y="362" width="14" height="14"/>
+<text class="y" x="300" y="374">separate allocation</text>
+
+<!-- caption -->
+<text class="y" x="30" y="398">The filter pointer at +0x148 is the word the exploit rewrites.</text>
+</svg>

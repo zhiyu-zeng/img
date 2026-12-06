@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="380" viewBox="0 0 780 380" font-family="Helvetica,Arial,sans-serif">
+<title>Master socket's filter pointer aimed at the slave socket's filter field.</title>
+<desc>The corrupted filter pointer of the master socket aims at the slave socket's filter field, so the slave moves the chosen kernel address; bsd/netinet6/icmp6.c:3117, 3129, 3145, 3149.</desc>
+<style>
+.ln{fill:#f6f4ef;stroke:#cfcac0;stroke-width:1}
+.b{fill:#eef0f2;stroke:#555;stroke-width:1.2}
+.hi{fill:#f2d7ad;stroke:#c77514;stroke-width:1.8}
+.bulk{fill:#fafafa;stroke:#999;stroke-width:1.2}
+.win{fill:#e0a0a0;opacity:0.4}
+.edge{stroke:#a05050;stroke-width:1.2}
+.t{font-size:12px;fill:#1a1a1a}
+.h{font-size:12px;fill:#555;font-weight:bold}
+.lane{font-size:12px;fill:#555;font-weight:bold}
+.m{font-size:11px;fill:#333;font-family:monospace}
+.y{font-size:11px;fill:#444}
+.yw{font-size:12px;fill:#8a3f3f}
+.a{fill:none;stroke:#555;stroke-width:1.3;marker-end:url(#ar)}
+.as{fill:none;stroke:#c77514;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#aro)}
+</style>
+<defs>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#555"/></marker>
+<marker id="aro" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#c77514"/></marker>
+</defs>
+
+<!-- master socket -->
+<rect class="b" x="40" y="70" width="260" height="140" rx="4"/>
+<text class="t" x="56" y="92">Master socket</text>
+<text class="y" x="284" y="92" text-anchor="end">control socket</text>
+<text class="y" x="56" y="110">inpcb found in leaked page</text>
+<rect class="hi" x="56" y="124" width="228" height="40" rx="3"/>
+<text class="t" x="68" y="140">corrupted pointer</text>
+<text class="y" x="68" y="156">filter pointer, redirected</text>
+
+<!-- slave socket -->
+<rect class="b" x="460" y="70" width="260" height="140" rx="4"/>
+<text class="t" x="476" y="92">Slave socket</text>
+<text class="y" x="704" y="92" text-anchor="end">rw socket</text>
+<text class="y" x="476" y="110">adjacent inpcb</text>
+<rect class="as" x="476" y="124" width="228" height="40" rx="3"/>
+<text class="t" x="488" y="140">slave filter field</text>
+<text class="y" x="488" y="156">holds the chosen address</text>
+
+<!-- chosen address -->
+<rect class="as" x="460" y="250" width="260" height="50" rx="3"/>
+<text class="t" x="476" y="270">chosen address</text>
+<text class="y" x="476" y="288">32 bytes of kernel memory</text>
+
+<!-- arrows -->
+<line class="a" x1="284" y1="144" x2="476" y2="144"/>
+<text class="y" x="380" y="136" text-anchor="middle">setsockopt writes here</text>
+<line class="a" x1="590" y1="164" x2="590" y2="248"/>
+<text class="y" x="598" y="234">to target</text>
+<line class="a" x1="490" y1="210" x2="490" y2="248"/>
+<text class="y" x="484" y="236" text-anchor="end">AAR read</text>
+<line class="a" x1="690" y1="248" x2="690" y2="212"/>
+<text class="y" x="696" y="236">AAW write</text>
+
+<!-- legend -->
+<rect class="b" x="40" y="316" width="24" height="14"/>
+<text class="y" x="72" y="327">socket</text>
+<rect class="hi" x="140" y="316" width="24" height="14"/>
+<text class="y" x="172" y="327">corrupted pointer</text>
+<rect class="as" x="300" y="316" width="24" height="14"/>
+<text class="y" x="332" y="327">attacker-driven data</text>
+
+<!-- caption -->
+<text class="y" x="40" y="364">The master aims at the slave; the slave moves the bytes.</text>
+</svg>
