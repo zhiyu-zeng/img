@@ -1,0 +1,50 @@
+<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="aCoral" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 4 L1 7 Z" fill="#D07E74"/>
+    </marker>
+    <marker id="aTeal" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 4 L1 7 Z" fill="#5FA0A4"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="440" fill="#F4F1E8"/>
+  <text x="40" y="46" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">A's overflow repoints B's base — anywhere</text>
+
+  <!-- A -->
+  <rect x="40" y="96" width="150" height="150" rx="4" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="115" y="124" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">A</text>
+  <rect x="58" y="196" width="114" height="36" rx="3" fill="#FBF9F3" stroke="#D07E74" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="115" y="219" font-family="monospace" font-size="14" fill="#2B2823" text-anchor="middle">vec[28]</text>
+
+  <!-- B -->
+  <rect x="325" y="96" width="150" height="150" rx="4" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="400" y="124" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">B</text>
+  <rect x="343" y="138" width="114" height="36" rx="3" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="400" y="161" font-family="monospace" font-size="14" fill="#2B2823" text-anchor="middle">vecp</text>
+
+  <!-- target -->
+  <rect x="610" y="120" width="150" height="90" rx="4" fill="#FBF9F3" stroke="#D07E74" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="685" y="152" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">target</text>
+  <text x="685" y="180" font-family="monospace" font-size="12" fill="#6E675C" text-anchor="middle">any kernel</text>
+  <text x="685" y="196" font-family="monospace" font-size="12" fill="#6E675C" text-anchor="middle">address</text>
+
+  <!-- overflow arrow A.vec[28] -> B.vecp -->
+  <path d="M172 210 C 250 210, 250 156, 341 156" fill="none" stroke="#D07E74" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#aCoral)"/>
+  <text x="250" y="235" font-family="monospace" font-size="13" font-weight="bold" fill="#D07E74" text-anchor="middle">OOB write</text>
+
+  <!-- deref arrow B.vecp -> target -->
+  <line x1="457" y1="156" x2="608" y2="156" stroke="#5FA0A4" stroke-width="2.5" marker-end="url(#aTeal)"/>
+  <text x="542" y="142" font-family="monospace" font-size="13" fill="#5FA0A4" text-anchor="middle">points here</text>
+
+  <!-- two operations -->
+  <rect x="120" y="296" width="250" height="56" rx="6" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="245" y="321" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">GET(B, 0)</text>
+  <text x="245" y="342" font-family="monospace" font-size="13" fill="#5FA0A4" text-anchor="middle">= read64(target)</text>
+
+  <rect x="430" y="296" width="250" height="56" rx="6" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="555" y="321" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">UPDATE(B, 0, v)</text>
+  <text x="555" y="342" font-family="monospace" font-size="13" fill="#5FA0A4" text-anchor="middle">= write64(target, v)</text>
+
+  <text x="400" y="400" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">arbitrary 64-bit kernel read/write</text>
+</svg>

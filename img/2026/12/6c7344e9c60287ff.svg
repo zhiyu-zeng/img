@@ -1,0 +1,45 @@
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="sA" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 4 L1 7 Z" fill="#5FA0A4"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="400" fill="#F4F1E8"/>
+  <text x="40" y="44" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">SELinux off: flip one byte</text>
+  <text x="40" y="68" font-family="monospace" font-size="13" fill="#6E675C">selinux_state qword</text>
+
+  <!-- name the target byte, in clear space above the grid -->
+  <text x="620" y="92" font-family="monospace" font-size="13" fill="#D07E74" text-anchor="middle">enforcing</text>
+
+  <!-- BEFORE row -->
+  <text x="40" y="128" font-family="monospace" font-size="15" fill="#5FA0A4" font-weight="bold">Enforcing</text>
+  <g>
+    <rect x="200" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="228" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="256" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="284" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">00</text>
+    <rect x="312" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="340" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">00</text>
+    <rect x="368" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="396" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="424" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="452" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="480" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="508" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="536" y="100" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="564" y="131" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="592" y="100" width="56" height="48" fill="#F3DED9" stroke="#D07E74" stroke-width="2.5"/><text x="620" y="131" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">01</text>
+  </g>
+
+  <!-- arrow -->
+  <line x1="420" y1="162" x2="420" y2="212" stroke="#5FA0A4" stroke-width="2.5" marker-end="url(#sA)"/>
+
+  <!-- AFTER row -->
+  <text x="40" y="266" font-family="monospace" font-size="15" fill="#5FA0A4" font-weight="bold">Permissive</text>
+  <g>
+    <rect x="200" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="228" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="256" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="284" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">00</text>
+    <rect x="312" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="340" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">00</text>
+    <rect x="368" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="396" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="424" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="452" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="480" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="508" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="536" y="238" width="56" height="48" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/><text x="564" y="269" font-family="monospace" font-size="15" fill="#6E675C" text-anchor="middle">01</text>
+    <rect x="592" y="238" width="56" height="48" fill="#F3DED9" stroke="#D07E74" stroke-width="2.5"/><text x="620" y="269" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">00</text>
+  </g>
+
+  <text x="620" y="320" font-family="monospace" font-size="13" fill="#D07E74" text-anchor="middle">byte 0 only</text>
+</svg>

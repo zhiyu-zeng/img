@@ -1,0 +1,40 @@
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="wA" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 4 L1 7 Z" fill="#6E675C"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="420" fill="#F4F1E8"/>
+  <text x="40" y="48" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">Walk to our cred, then rewrite it</text>
+
+  <!-- walk -->
+  <rect x="70" y="90" width="150" height="40" rx="4" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="145" y="116" font-family="monospace" font-size="14" fill="#2B2823" text-anchor="middle">init_task</text>
+  <rect x="70" y="160" width="150" height="40" rx="4" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="145" y="186" font-family="monospace" font-size="14" fill="#2B2823" text-anchor="middle">task</text>
+  <rect x="70" y="230" width="150" height="40" rx="4" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="145" y="256" font-family="monospace" font-size="14" fill="#2B2823" text-anchor="middle">task</text>
+  <rect x="70" y="300" width="150" height="40" rx="4" fill="#5FA0A4" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="145" y="326" font-family="monospace" font-size="14" fill="#FBF9F3" text-anchor="middle">our task</text>
+
+  <line x1="145" y1="130" x2="145" y2="158" stroke="#6E675C" stroke-width="2" marker-end="url(#wA)"/>
+  <line x1="145" y1="200" x2="145" y2="228" stroke="#6E675C" stroke-width="2" marker-end="url(#wA)"/>
+  <line x1="145" y1="270" x2="145" y2="298" stroke="#6E675C" stroke-width="2" marker-end="url(#wA)"/>
+  <text x="145" y="368" font-family="monospace" font-size="13" fill="#6E675C" text-anchor="middle">pid == getpid()</text>
+
+  <!-- cred -> -->
+  <line x1="220" y1="320" x2="420" y2="160" stroke="#6E675C" stroke-width="2" marker-end="url(#wA)"/>
+  <text x="352" y="290" font-family="monospace" font-size="13" fill="#6E675C" text-anchor="middle">cred</text>
+
+  <!-- two bands -->
+  <rect x="430" y="120" width="320" height="80" rx="6" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="590" y="156" font-family="monospace" font-size="16" fill="#2B2823" text-anchor="middle">uid … fsgid</text>
+  <text x="590" y="182" font-family="monospace" font-size="18" font-weight="bold" fill="#D07E74" text-anchor="middle">= 0</text>
+
+  <rect x="430" y="220" width="320" height="80" rx="6" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="590" y="256" font-family="monospace" font-size="16" fill="#2B2823" text-anchor="middle">capabilities</text>
+  <text x="590" y="282" font-family="monospace" font-size="18" font-weight="bold" fill="#5FA0A4" text-anchor="middle">= ~0</text>
+
+  <text x="590" y="356" font-family="monospace" font-size="14" font-weight="bold" fill="#2B2823" text-anchor="middle">uid 0 + full caps</text>
+</svg>

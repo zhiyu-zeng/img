@@ -1,0 +1,28 @@
+<svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="460" fill="#F4F1E8"/>
+
+  <text x="40" y="46" font-family="monospace" font-size="18" font-weight="bold" fill="#2B2823">The flag is gated by DAC, not SELinux</text>
+
+  <!-- the locked directory -->
+  <rect x="260" y="74" width="280" height="74" rx="6" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="400" y="104" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">/data/vendor/secret</text>
+  <text x="400" y="130" font-family="monospace" font-size="15" font-weight="bold" fill="#D07E74" text-anchor="middle">drw------- root  (no x)</text>
+
+  <text x="400" y="174" font-family="monospace" font-size="13" fill="#6E675C" text-anchor="middle">SELinux is already Permissive — it is not the wall</text>
+
+  <!-- LEFT: su, denied -->
+  <rect x="40" y="206" width="340" height="168" rx="6" fill="#FBF9F3" stroke="#D07E74" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="210" y="240" font-family="monospace" font-size="16" font-weight="bold" fill="#D07E74" text-anchor="middle">su shell</text>
+  <text x="210" y="282" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">uid 0</text>
+  <text x="210" y="308" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">caps restricted</text>
+  <text x="210" y="352" font-family="monospace" font-size="16" font-weight="bold" fill="#D07E74" text-anchor="middle">Permission denied</text>
+
+  <!-- RIGHT: exploit, allowed -->
+  <rect x="420" y="206" width="340" height="168" rx="6" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2.5"/>
+  <text x="590" y="240" font-family="monospace" font-size="16" font-weight="bold" fill="#5FA0A4" text-anchor="middle">exploit (in-process)</text>
+  <text x="590" y="282" font-family="monospace" font-size="15" fill="#2B2823" text-anchor="middle">uid 0</text>
+  <text x="590" y="308" font-family="monospace" font-size="14" font-weight="bold" fill="#2B2823" text-anchor="middle">caps = ~0 (CAP_DAC_OVERRIDE)</text>
+  <text x="590" y="352" font-family="monospace" font-size="16" font-weight="bold" fill="#5FA0A4" text-anchor="middle">open() reads flag.txt</text>
+
+  <text x="400" y="424" font-family="monospace" font-size="15" font-weight="bold" fill="#2B2823" text-anchor="middle">uid 0 is not enough — the capabilities are</text>
+</svg>
