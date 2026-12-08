@@ -1,0 +1,13 @@
+﻿网页后台 + 前端源码包（分卷压缩包，2 卷，每卷不超过 8 MB）
+
+请确保两个分卷都在本目录，然后在 cmd 里执行：
+
+    copy /b WW-Web-Backend-code.zip.001 + WW-Web-Backend-code.zip.002 WW-Web-Backend-code.zip
+
+或者直接双击本目录里的「合并-WW-Web-Backend-code.bat」。
+
+Linux / macOS：
+    cat WW-Web-Backend-code.zip.* > WW-Web-Backend-code.zip
+
+合并后大小 9.43 MB，MD5 应为：
+    2310d61a7a49d5dfb7f1d68da95d08c2
