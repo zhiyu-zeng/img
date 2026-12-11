@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 930" width="1160" height="930" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="1144" height="914" rx="18" fill="#fcfcfb" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="580" y="46" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">libcas.so Execution Architecture (Reconstructed from All 21 Full-Trace Phases)</text>
+
+  <!-- Node 1: System.loadLibrary -->
+  <rect x="390" y="68" width="380" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">System.loadLibrary("cas")</text>
+  <text x="580" y="111" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JNI_OnLoad (+0xe1f58)</text>
+
+  <line x1="580" y1="122" x2="580" y2="146" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: String Decryption -->
+  <rect x="340" y="148" width="480" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Runtime String Decryption</text>
+  <text x="580" y="191" text-anchor="middle" font-size="12" fill="#475569">Hundreds of one-shot 8B-XOR + MBA decryptors → .bss (0x401b8xxx)</text>
+
+  <line x1="580" y1="202" x2="580" y2="226" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: JNI Handle Cache -->
+  <rect x="340" y="228" width="480" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">JNI Reflection Handle Cache (+0xcc7e4 ×80)</text>
+  <text x="580" y="271" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FindClass → NewGlobalRef → DeleteLocalRef</text>
+
+  <line x1="580" y1="282" x2="580" y2="306" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: RegisterNatives -->
+  <rect x="340" y="308" width="480" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">RegisterNatives ×2 (returns 0x10006)</text>
+  <text x="580" y="351" text-anchor="middle" font-size="12" fill="#475569">Dynamically registers 20 natives (1 orchestrator + 19 leaf probes)</text>
+
+  <!-- Split arrows to Orchestrator and Leaf Probes -->
+  <path d="M 480 362 L 360 396" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 680 362 L 820 396" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Left Branch: Core Orchestrator -->
+  <rect x="175" y="398" width="370" height="56" rx="10" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Core Orchestrator: cas/g0.h()</text>
+  <text x="360" y="442" text-anchor="middle" font-size="12" fill="#475569">p01_h · 73,064 insns · 0 manual business stubs</text>
+
+  <!-- Right Branch: 19 Leaf Probes (REDACTED) -->
+  <rect x="660" y="398" width="380" height="56" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="850" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">19 Native Leaf Probes</text>
+  <text x="850" y="442" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&lt;sdk_pkg&gt;/NativeSignals._*()</text>
+
+  <line x1="360" y1="454" x2="360" y2="480" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Step 1: Seed -->
+  <rect x="140" y="482" width="440" height="52" rx="10" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="505" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">1. Header &amp; Random Salt Initialization</text>
+  <text x="360" y="523" text-anchor="middle" font-size="11.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Date.getTime / Random.nextInt(256) / cas/r0.a (char[16])</text>
+
+  <line x1="360" y1="534" x2="360" y2="558" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: 87 Signals -->
+  <rect x="190" y="560" width="340" height="42" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="586" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. 87-Signal Collection (cas/t0 ×87)</text>
+
+  <!-- Dashed callback from 19 Leaf Probes -->
+  <path d="M 850 454 C 850 530, 760 565, 735 612" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="5,5" fill="none" marker-end="url(#arrow-purple)"/>
+  <rect x="778" y="524" width="100" height="24" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="828" y="540" text-anchor="middle" font-size="11" fill="#475569">JNI Callbacks</text>
+
+  <!-- Split from Step 2 to Java Signals and Native Callback -->
+  <path d="M 280 602 L 165 628" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 450 602 L 665 614" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Callback NativeSignals node -->
+  <rect x="575" y="614" width="300" height="36" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="725" y="637" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Invoke NativeSignals Leaf Probes</text>
+
+  <!-- Arrows from Callback to 3 Native Probe Boxes -->
+  <path d="M 650 650 L 455 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 725 650 L 725 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 800 650 L 990 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Box 1: Java / Android Framework -->
+  <rect x="36" y="630" width="262" height="162" rx="10" fill="#f5f3ff" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="167" y="653" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">Java / Android Framework</text>
+  <text x="167" y="676" text-anchor="middle" font-size="11.2" fill="#334155">Build.PRODUCT / VERSION.RELEASE</text>
+  <text x="167" y="696" text-anchor="middle" font-size="11.2" fill="#334155">DisplayMetrics / availMem / Brightness</text>
+  <text x="167" y="716" text-anchor="middle" font-size="11.2" fill="#334155">PackageManager (pkg / label / ver)</text>
+  <text x="167" y="736" text-anchor="middle" font-size="11.2" fill="#334155">TelephonyManager (×4) / AudioMode</text>
+  <text x="167" y="756" text-anchor="middle" font-size="11.2" fill="#334155">Battery (8 extras) / USB (6 + adb)</text>
+  <text x="167" y="776" text-anchor="middle" font-size="11.2" fill="#334155">GoogleApiAvailability GMS reflection</text>
+
+  <!-- Box 2: Security & Anti-Debug Probes -->
+  <rect x="314" y="676" width="268" height="116" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="448" y="698" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Security &amp; Anti-Debug (7 Natives)</text>
+  <text x="448" y="719" text-anchor="middle" font-size="11.2" fill="#450a0a">_e: 6-bit Root (su/magisk/mounts/popen)</text>
+  <text x="448" y="738" text-anchor="middle" font-size="11.2" fill="#450a0a">_m: (threads&lt;&lt;16) | 8-bit Frida/JDWP</text>
+  <text x="448" y="757" text-anchor="middle" font-size="11.2" font-weight="600" fill="#7f1d1d">_t: CNTVCT_EL0 cross-probe timing</text>
+  <text x="448" y="776" text-anchor="middle" font-size="11.2" fill="#450a0a">_j: Seccomp | _i: FNV-1a | _h/_f: Boot/ART</text>
+
+  <!-- Box 3: Hardware & GPU -->
+  <rect x="598" y="676" width="256" height="116" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="726" y="698" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Hardware &amp; GPU (6 Natives)</text>
+  <text x="726" y="719" text-anchor="middle" font-size="11.2" fill="#064e3b">_q: 7-field EGL / GLES / SoC fingerprint</text>
+  <text x="726" y="738" text-anchor="middle" font-size="11.2" fill="#064e3b">_u: All-core MIDR_EL1 / cpuinfo</text>
+  <text x="726" y="757" text-anchor="middle" font-size="11.2" fill="#064e3b">_x: AT_HWCAP:AT_HWCAP2</text>
+  <text x="726" y="776" text-anchor="middle" font-size="11.2" fill="#064e3b">_r: MaxFreq | _w: boot_id | _o: lo/wlan0</text>
+
+  <!-- Box 4: System Props & ELF Build-ID -->
+  <rect x="870" y="676" width="254" height="116" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="997" y="698" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">SysProps &amp; ELF Build-ID (6 Natives)</text>
+  <text x="997" y="719" text-anchor="middle" font-size="11.2" fill="#78350f">_c: "0" + 4-lib NT_GNU_BUILD_ID (33B)</text>
+  <text x="997" y="738" text-anchor="middle" font-size="11.2" fill="#78350f">_y / _z / _d / _s: ro.* system props</text>
+  <text x="997" y="757" text-anchor="middle" font-size="11.2" fill="#78350f">_n: 102 pure MBA insns → const 4</text>
+  <text x="997" y="776" text-anchor="middle" font-size="11.2" font-weight="600" fill="#92400e">*0x401b0838 libc/linker obfuscator bug</text>
+
+  <!-- Converge to Step 3 -->
+  <path d="M 167 792 C 167 814, 340 814, 385 820" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 448 792 L 500 818" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 726 792 L 660 818" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 997 792 C 997 814, 820 814, 775 820" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Step 3, 4, 5 Row -->
+  <rect x="52" y="822" width="328" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="216" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">3. Signal Grouping &amp; TLV Encoding</text>
+  <text x="216" y="863" text-anchor="middle" font-size="11.2" fill="#475569">87 cas/t0 items in 3 ArrayLists → joinToString</text>
+
+  <line x1="380" y1="848" x2="414" y2="848" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="416" y="822" width="328" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="580" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">4. Inner Framing &amp; Nibble-XOR</text>
+  <text x="580" y="863" text-anchor="middle" font-size="11.2" fill="#475569">cas/d1 nibble XOR → cas/e2 &amp; cas/v outer envelope</text>
+
+  <line x1="744" y1="848" x2="778" y2="848" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="780" y="822" width="328" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="944" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">5. Final Payload Output</text>
+  <text x="944" y="863" text-anchor="middle" font-size="11.2" fill="#475569">cas/g0.a([B) → cas/f.a (unpadded Base64URL)</text>
+
+  <!-- Footer -->
+  <text x="580" y="902" text-anchor="middle" font-size="11.8" fill="#64748b">Pervasive lrand48@PLT (+0x1ac070) runtime opaque predicates · Heavy MBA bloat · Mixed PLT/GOT indirect calls | runidbg Trace Analysis</text>
+</svg>
