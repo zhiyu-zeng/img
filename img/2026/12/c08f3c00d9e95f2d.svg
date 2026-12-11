@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 930" width="1160" height="930" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="8" y="8" width="1144" height="914" rx="18" fill="#fcfcfb" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="580" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">libcas.so 执行架构流程图（21 阶段全量 Trace 还原）</text>
+
+  <!-- Node 1: System.loadLibrary -->
+  <rect x="390" y="68" width="380" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">System.loadLibrary("cas")</text>
+  <text x="580" y="111" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">JNI_OnLoad (+0xe1f58)</text>
+
+  <line x1="580" y1="122" x2="580" y2="146" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: String Decryption -->
+  <rect x="355" y="148" width="450" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">运行期字符串解密</text>
+  <text x="580" y="191" text-anchor="middle" font-size="12" fill="#475569">数百个 8B-XOR + MBA 一次性函数 → .bss (0x401b8xxx)</text>
+
+  <line x1="580" y1="202" x2="580" y2="226" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: JNI Handle Cache -->
+  <rect x="355" y="228" width="450" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">JNI 反射句柄缓存 (+0xcc7e4 ×80)</text>
+  <text x="580" y="271" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FindClass → NewGlobalRef → DeleteLocalRef</text>
+
+  <line x1="580" y1="282" x2="580" y2="306" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: RegisterNatives -->
+  <rect x="365" y="308" width="430" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="580" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">RegisterNatives ×2 (返回 0x10006)</text>
+  <text x="580" y="351" text-anchor="middle" font-size="12" fill="#475569">动态注册 20 个 Native 方法（1 主编排器 + 19 叶子探针）</text>
+
+  <!-- Split arrows to Orchestrator and Leaf Probes -->
+  <path d="M 480 362 L 360 396" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 680 362 L 820 396" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Left Branch: Core Orchestrator -->
+  <rect x="190" y="398" width="340" height="56" rx="10" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">核心主编排器：cas/g0.h()</text>
+  <text x="360" y="442" text-anchor="middle" font-size="12" fill="#475569">p01_h · 73,064 insns · 零手动业务桩全通</text>
+
+  <!-- Right Branch: 19 Leaf Probes (REDACTED) -->
+  <rect x="660" y="398" width="380" height="56" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="850" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">19 个 Native 叶子探针</text>
+  <text x="850" y="442" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&lt;sdk_pkg&gt;/NativeSignals._*()</text>
+
+  <line x1="360" y1="454" x2="360" y2="480" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Step 1: Seed -->
+  <rect x="140" y="482" width="440" height="52" rx="10" fill="#f5f3ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="505" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">1. 头信息与随机盐初始化</text>
+  <text x="360" y="523" text-anchor="middle" font-size="11.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Date.getTime / Random.nextInt(256) / cas/r0.a (char[16])</text>
+
+  <line x1="360" y1="534" x2="360" y2="558" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: 87 Signals -->
+  <rect x="200" y="560" width="320" height="42" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="360" y="586" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2. 87 项信号采集 (cas/t0 ×87)</text>
+
+  <!-- Dashed callback from 19 Leaf Probes -->
+  <path d="M 850 454 C 850 530, 760 565, 735 612" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="5,5" fill="none" marker-end="url(#arrow-purple)"/>
+  <rect x="786" y="524" width="84" height="24" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="828" y="540" text-anchor="middle" font-size="11" fill="#475569">JNI 回调分发</text>
+
+  <!-- Split from Step 2 to Java Signals and Native Callback -->
+  <path d="M 280 602 L 165 628" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 450 602 L 665 614" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Callback NativeSignals node -->
+  <rect x="585" y="614" width="280" height="36" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="725" y="637" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">回调 NativeSignals 底层探针</text>
+
+  <!-- Arrows from Callback to 3 Native Probe Boxes -->
+  <path d="M 650 650 L 455 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 725 650 L 725 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 800 650 L 990 674" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Box 1: Java / Android Framework -->
+  <rect x="36" y="630" width="262" height="162" rx="10" fill="#f5f3ff" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="167" y="653" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1b4b">Java / Android Framework 信号</text>
+  <text x="167" y="676" text-anchor="middle" font-size="11.5" fill="#334155">Build.PRODUCT / VERSION.RELEASE</text>
+  <text x="167" y="696" text-anchor="middle" font-size="11.5" fill="#334155">DisplayMetrics / availMem / 屏幕亮度</text>
+  <text x="167" y="716" text-anchor="middle" font-size="11.5" fill="#334155">PackageManager (包名/应用名/版本)</text>
+  <text x="167" y="736" text-anchor="middle" font-size="11.5" fill="#334155">TelephonyManager (4项) / Audio</text>
+  <text x="167" y="756" text-anchor="middle" font-size="11.5" fill="#334155">电池 8 项 Extra / USB 6 项 (含 adb)</text>
+  <text x="167" y="776" text-anchor="middle" font-size="11.5" fill="#334155">GoogleApiAvailability GMS 反射</text>
+
+  <!-- Box 2: Security & Anti-Debug Probes -->
+  <rect x="314" y="676" width="268" height="116" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="448" y="698" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">安全与反调试探针 (7 Native)</text>
+  <text x="448" y="719" text-anchor="middle" font-size="11.5" fill="#450a0a">_e: 6-bit Root (su/magisk/mounts/popen)</text>
+  <text x="448" y="738" text-anchor="middle" font-size="11.5" fill="#450a0a">_m: (线程数&lt;&lt;16)|8-bit 反 Frida/JDWP</text>
+  <text x="448" y="757" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">_t: CNTVCT_EL0 跨探针耗时侧信道</text>
+  <text x="448" y="776" text-anchor="middle" font-size="11.5" fill="#450a0a">_j: Seccomp | _i: FNV-1a | _h/_f: Boot/ART</text>
+
+  <!-- Box 3: Hardware & GPU -->
+  <rect x="598" y="676" width="256" height="116" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="726" y="698" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">硬件与 GPU 指纹 (6 Native)</text>
+  <text x="726" y="719" text-anchor="middle" font-size="11.5" fill="#064e3b">_q: 7 字段 EGL/GLES/SoC 指纹</text>
+  <text x="726" y="738" text-anchor="middle" font-size="11.5" fill="#064e3b">_u: 全核 MIDR_EL1 / cpuinfo</text>
+  <text x="726" y="757" text-anchor="middle" font-size="11.5" fill="#064e3b">_x: AT_HWCAP:AT_HWCAP2</text>
+  <text x="726" y="776" text-anchor="middle" font-size="11.5" fill="#064e3b">_r: 主频 | _w: boot_id | _o: lo/wlan0</text>
+
+  <!-- Box 4: System Props & ELF Build-ID -->
+  <rect x="870" y="676" width="254" height="116" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="997" y="698" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">系统属性与 ELF 指纹 (6 Native)</text>
+  <text x="997" y="719" text-anchor="middle" font-size="11.5" fill="#78350f">_c: "0"+4库 NT_GNU_BUILD_ID (33B)</text>
+  <text x="997" y="738" text-anchor="middle" font-size="11.5" fill="#78350f">_y / _z / _d / _s: ro.* 系统属性</text>
+  <text x="997" y="757" text-anchor="middle" font-size="11.5" fill="#78350f">_n: 纯 102 条 MBA 返回常量 4</text>
+  <text x="997" y="776" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">*0x401b0838 含 libc/linker 混淆 Bug</text>
+
+  <!-- Converge to Step 3 -->
+  <path d="M 167 792 C 167 814, 340 814, 385 820" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 448 792 L 500 818" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 726 792 L 660 818" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 997 792 C 997 814, 820 814, 775 820" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Step 3, 4, 5 Row -->
+  <rect x="60" y="822" width="320" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="220" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">3. 信号分组与 TLV 编码</text>
+  <text x="220" y="863" text-anchor="middle" font-size="11.5" fill="#475569">87 项 cas/t0 分 3 组 ArrayList → joinToString</text>
+
+  <line x1="380" y1="848" x2="418" y2="848" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="822" width="320" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="580" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">4. 内部成帧与加密封装</text>
+  <text x="580" y="863" text-anchor="middle" font-size="11.5" fill="#475569">cas/d1 半字节异或 → cas/e2 / cas/v 外层编码</text>
+
+  <line x1="740" y1="848" x2="778" y2="848" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="780" y="822" width="320" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="940" y="844" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">5. 最终载荷输出</text>
+  <text x="940" y="863" text-anchor="middle" font-size="11.5" fill="#475569">cas/g0.a([B) → cas/f.a (Base64URL 无填充)</text>
+
+  <!-- Footer -->
+  <text x="580" y="902" text-anchor="middle" font-size="12" fill="#64748b">全链路伴随 lrand48@PLT (+0x1ac070) 运行期不透明谓词 · MBA 算术膨胀 · PLT/GOT 混合间接跳转 | runidbg Trace Analysis</text>
+</svg>
