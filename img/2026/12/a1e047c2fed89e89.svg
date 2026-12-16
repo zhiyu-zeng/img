@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" font-family="Lato" font-size="16" role="img">
+<title>A Xenomai 3 system with realtime and Linux threads</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E1E1E"/></marker></defs>
+<rect width="840" height="520" fill="#FFFFFF"/>
+<rect x="20" y="15" width="800" height="160" rx="8" fill="none" stroke="#ACACAC" stroke-width="2"/><text x="36" y="35.0" fill="#1E1E1E" font-family="Lato" font-size="14" font-weight="700" text-anchor="start" dominant-baseline="central">User space</text>
+<rect x="20" y="195" width="800" height="225" rx="8" fill="none" stroke="#ACACAC" stroke-width="2"/><text x="36" y="215.0" fill="#1E1E1E" font-family="Lato" font-size="14" font-weight="700" text-anchor="start" dominant-baseline="central">Kernel space</text>
+<rect x="50" y="58" width="350" height="100" rx="8" fill="none" stroke="#1E1E1E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="225" y="77.0" fill="#1E1E1E" font-family="Lato" font-size="14" font-weight="400" text-anchor="middle" dominant-baseline="central">Xenomai application (one process)</text>
+<path d="M140 240L115 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M220 240L225 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M410 240L340 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M500 240L490 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M610 240L610 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M720 240L730 142.0" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="65.0" y="100.0" width="100" height="40" rx="20" fill="#C60B1E" stroke="#C60B1E" stroke-width="1.5"/><text x="115" y="120.0" fill="#FFFFFF" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">RT thread</text>
+<rect x="175.0" y="100.0" width="100" height="40" rx="20" fill="#C60B1E" stroke="#C60B1E" stroke-width="1.5"/><text x="225" y="120.0" fill="#FFFFFF" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">RT thread</text>
+<rect x="290.0" y="100.0" width="100" height="40" rx="20" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="1.5"/><text x="340" y="120.0" fill="#1E1E1E" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Linux thread</text>
+<rect x="440.0" y="100.0" width="100" height="40" rx="20" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="1.5"/><text x="490" y="120.0" fill="#1E1E1E" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Linux thread</text>
+<rect x="560.0" y="100.0" width="100" height="40" rx="20" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="1.5"/><text x="610" y="120.0" fill="#1E1E1E" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Linux thread</text>
+<rect x="680.0" y="100.0" width="100" height="40" rx="20" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="1.5"/><text x="730" y="120.0" fill="#1E1E1E" font-family="Lato" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="central">Linux thread</text>
+<rect x="50.0" y="240.0" width="260" height="84" rx="6" fill="#C60B1E" stroke="#C60B1E" stroke-width="1.5"/><text x="180" y="272.0" fill="#FFFFFF" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Cobalt core</text><text x="180" y="292.0" fill="#FFFFFF" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">out-of-band, realtime</text>
+<rect x="370.0" y="240.0" width="420" height="84" rx="6" fill="#FFFFFF" stroke="#1E1E1E" stroke-width="1.5"/><text x="580" y="272.0" fill="#1E1E1E" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Linux kernel</text><text x="580" y="292.0" fill="#1E1E1E" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">in-band, non-realtime</text>
+<rect x="50.0" y="352.0" width="740" height="46" rx="6" fill="#E6E6E6" stroke="#1E1E1E" stroke-width="1.5"/><text x="420" y="375.0" fill="#1E1E1E" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Interrupt pipeline (Dovetail)</text>
+<path d="M180 352L180 326" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="192" y="339.0" fill="#1E1E1E" font-family="Lato" font-size="13" font-weight="400" text-anchor="start" dominant-baseline="central">1st</text>
+<path d="M580 352L580 326" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="592" y="339.0" fill="#1E1E1E" font-family="Lato" font-size="13" font-weight="400" text-anchor="start" dominant-baseline="central">2nd</text>
+<rect x="50.0" y="452.0" width="740" height="46" rx="6" fill="#1E1E1E" stroke="#1E1E1E" stroke-width="1.5"/><text x="420" y="475.0" fill="#FFFFFF" font-family="Lato" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="central">Hardware</text>
+<path d="M420 452L420 400" fill="none" stroke="#1E1E1E" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="432" y="434.0" fill="#1E1E1E" font-family="Lato" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="central">Interrupts</text>
+</svg>
