@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Same ReadFile, two very different roads</title>
+  <desc id="desc">In an ordinary process ReadFile goes through kernel32, KernelBase and ntdll to system call 0x06 in the normal table. In a Basic process it goes through ben.dll and bpdll.dll to system call 0x17 in the 29-entry Basic table. Both end in the same NtReadFile code in the kernel.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070c14"/><stop offset="1" stop-color="#0f1a26"/></linearGradient>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#5ab0ff"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#4ee59b"/></marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="url(#bg)"/>
+  <text x="60" y="72" fill="#eef4f8" font-family="Arial,sans-serif" font-size="34" font-weight="700">same ReadFile, two very different roads</text>
+  <text x="60" y="106" fill="#a2bacc" font-family="Consolas,monospace" font-size="19">Windows build 29716, based on TeamH4C's comparison</text>
+
+  <g font-family="Consolas,monospace">
+    <text x="300" y="148" text-anchor="middle" fill="#5ab0ff" font-family="Arial,sans-serif" font-size="22" font-weight="700">ordinary process</text>
+    <rect x="80" y="166" width="440" height="56" rx="12" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="300" y="201" text-anchor="middle" fill="#e6edf3" font-size="18">your code calls ReadFile()</text>
+    <path d="M300 224V246" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+    <rect x="80" y="252" width="440" height="56" rx="12" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="300" y="287" text-anchor="middle" fill="#e6edf3" font-size="18">kernel32.dll, then KernelBase.dll</text>
+    <path d="M300 310V332" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+    <rect x="80" y="338" width="440" height="56" rx="12" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="300" y="373" text-anchor="middle" fill="#e6edf3" font-size="20">ntdll.dll: read is entry 6</text>
+    <path d="M300 396V418" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+    <rect x="80" y="424" width="440" height="56" rx="12" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="300" y="459" text-anchor="middle" fill="#e6edf3" font-size="18">syscall</text>
+    <path d="M300 482V504" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+    <rect x="80" y="510" width="440" height="70" rx="12" fill="#13263d" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="300" y="540" text-anchor="middle" fill="#5ab0ff" font-size="20">KiServiceTable</text>
+    <text x="300" y="566" text-anchor="middle" fill="#9fc6ea" font-size="18">hundreds of services</text>
+
+    <text x="900" y="148" text-anchor="middle" fill="#4ee59b" font-family="Arial,sans-serif" font-size="22" font-weight="700">Basic process</text>
+    <rect x="680" y="166" width="440" height="56" rx="12" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="900" y="201" text-anchor="middle" fill="#e6edf3" font-size="18">your code calls ReadFile()</text>
+    <path d="M900 224V246" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <rect x="680" y="252" width="440" height="56" rx="12" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="900" y="287" text-anchor="middle" fill="#e6edf3" font-size="18">ben.dll (its own wrapper)</text>
+    <path d="M900 310V332" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <rect x="680" y="338" width="440" height="56" rx="12" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="900" y="373" text-anchor="middle" fill="#e6edf3" font-size="20">bpdll.dll: read is entry 23</text>
+    <path d="M900 396V418" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <rect x="680" y="424" width="440" height="56" rx="12" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="900" y="459" text-anchor="middle" fill="#e6edf3" font-size="18">syscall</text>
+    <path d="M900 482V504" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <rect x="680" y="510" width="440" height="70" rx="12" fill="#123020" stroke="#4ee59b" stroke-width="2"/>
+    <text x="900" y="540" text-anchor="middle" fill="#4ee59b" font-size="18">KiBasicServiceTable: 29 entries</text>
+    <text x="900" y="566" text-anchor="middle" fill="#a9e9c8" font-size="16">and no win32k table at all</text>
+
+    <text x="600" y="366" text-anchor="middle" fill="#7f97a8" font-size="15">same</text>
+    <text x="600" y="386" text-anchor="middle" fill="#7f97a8" font-size="15">ReadFile,</text>
+    <text x="600" y="406" text-anchor="middle" fill="#7f97a8" font-size="15">different</text>
+    <text x="600" y="426" text-anchor="middle" fill="#7f97a8" font-size="15">number</text>
+  </g>
+
+  <path d="M300 582V620H434" fill="none" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+  <path d="M900 582V620H766" fill="none" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+  <rect x="440" y="598" width="320" height="44" rx="12" fill="#1d1a10" stroke="#ffc857" stroke-width="2"/>
+  <text x="600" y="627" text-anchor="middle" fill="#ffc857" font-family="Consolas,monospace" font-size="20">nt!NtReadFile (shared)</text>
+  <text x="600" y="690" text-anchor="middle" fill="#bbcedd" font-family="Arial,sans-serif" font-size="24">The thread's Basic flag determines which table Windows uses.</text>
+</svg>

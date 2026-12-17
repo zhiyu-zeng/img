@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">One fork in the road for every system call</title>
+  <desc id="desc">At every system call the kernel checks whether the calling thread is marked Basic. Unmarked threads use the normal tables. Marked threads use the 29-entry Basic table: numbers 0 to 28 reach an NtBp wrapper, higher numbers are refused, and the win32k range is refused as if win32k were disabled.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070c14"/><stop offset="1" stop-color="#0f1a26"/></linearGradient>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#c9d6e0"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#4ee59b"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ff6b6b"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#5ab0ff"/></marker>
+  </defs>
+  <rect width="1200" height="700" rx="24" fill="url(#bg)"/>
+  <text x="50" y="72" fill="#eef4f8" font-family="Arial,sans-serif" font-size="34" font-weight="700">one fork in the road for every system call</text>
+  <text x="50" y="106" fill="#7f97a8" font-family="Consolas,monospace" font-size="17">how build 29716 keeps a Basic thread on its 29-entry table</text>
+
+  <g font-family="Consolas,monospace" font-size="17">
+    <rect x="50" y="150" width="230" height="84" rx="14" fill="#121820" stroke="#8da2b3" stroke-width="2"/>
+    <text x="165" y="199" text-anchor="middle" fill="#e6edf3" font-size="22">System call</text>
+    <path d="M284 192H326" stroke="#c9d6e0" stroke-width="3" marker-end="url(#aw)"/>
+
+    <rect x="332" y="140" width="320" height="104" rx="14" fill="#1d1a10" stroke="#ffc857" stroke-width="2"/>
+    <text x="492" y="176" text-anchor="middle" fill="#ffc857" font-size="19">is the calling thread</text>
+    <text x="492" y="202" text-anchor="middle" fill="#ffc857" font-size="19">marked Basic?</text>
+    <text x="492" y="228" text-anchor="middle" fill="#cfc29a" font-size="15">(mark copied from its process)</text>
+
+    <path d="M492 248V322" stroke="#5ab0ff" stroke-width="3" marker-end="url(#ab)"/>
+    <text x="506" y="292" fill="#5ab0ff" font-size="17">no</text>
+    <rect x="332" y="328" width="320" height="112" rx="14" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="492" y="362" text-anchor="middle" fill="#5ab0ff" font-size="18">ordinary services</text>
+    <text x="492" y="388" text-anchor="middle" fill="#e6edf3">+ win32k when enabled</text>
+    <text x="492" y="414" text-anchor="middle" fill="#9fc6ea" font-size="15">access checks decide the rest</text>
+
+    <path d="M656 192H704" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <text x="664" y="182" fill="#4ee59b" font-size="17">yes</text>
+    <rect x="710" y="140" width="440" height="104" rx="14" fill="#123020" stroke="#4ee59b" stroke-width="2"/>
+    <text x="930" y="182" text-anchor="middle" fill="#4ee59b" font-size="20">KiBasicServiceTable</text>
+    <text x="930" y="212" text-anchor="middle" fill="#d9f5e7">29 entries</text>
+
+    <path d="M740 248V528" stroke="#c9d6e0" stroke-width="3" fill="none"/>
+    <path d="M740 322H764" stroke="#4ee59b" stroke-width="3" marker-end="url(#ag)"/>
+    <path d="M740 426H764" stroke="#ff6b6b" stroke-width="3" marker-end="url(#ar)"/>
+    <path d="M740 530H764" stroke="#ff6b6b" stroke-width="3" marker-end="url(#ar)"/>
+
+    <rect x="770" y="280" width="380" height="86" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="790" y="308" fill="#4ee59b" font-size="18">number 0 to 28</text>
+    <text x="790" y="332" fill="#e6edf3">the selected service runs</text>
+    <text x="790" y="354" fill="#e6edf3">and checks the request</text>
+
+    <rect x="770" y="384" width="380" height="86" rx="14" fill="#2a1316" stroke="#ff6b6b" stroke-width="2"/>
+    <text x="790" y="412" fill="#ff6b6b" font-size="18">number 29 to 0xFFF</text>
+    <text x="790" y="436" fill="#ffd0d0">STATUS_INVALID_SYSTEM_SERVICE</text>
+    <text x="790" y="458" fill="#ffd0d0">no matching Basic service</text>
+
+    <rect x="770" y="488" width="380" height="86" rx="14" fill="#2a1316" stroke="#ff6b6b" stroke-width="2"/>
+    <text x="790" y="516" fill="#ff6b6b" font-size="18">win32k range (bit 12 set)</text>
+    <text x="790" y="540" fill="#ffd0d0">refused exactly like a process</text>
+    <text x="790" y="562" fill="#ffd0d0">that has win32k disabled</text>
+
+    <rect x="50" y="478" width="602" height="172" rx="14" fill="#0b131d" stroke="#2c4157" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="72" y="518" fill="#9fc6ea" font-family="Arial,sans-serif" font-size="23" font-weight="700">Two checks for a file read</text>
+    <text x="72" y="557" fill="#e6edf3" font-size="20">1. Does the table include a read operation?</text>
+    <text x="72" y="596" fill="#e6edf3" font-size="20">2. Does this handle permit a read?</text>
+    <text x="72" y="628" fill="#70e5b1" font-size="18">Both have to be true.</text>
+  </g>
+</svg>

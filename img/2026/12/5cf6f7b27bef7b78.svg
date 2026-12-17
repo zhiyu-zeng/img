@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Four subsystem names in the Windows kernel</title>
+  <desc id="desc">The preview lists Win32, WSL, NtBasic and TrustedApp. The last column is based on runtime files and symbols, not on a running TrustedApp.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070c14"/><stop offset="1" stop-color="#0f1a26"/></linearGradient>
+  </defs>
+  <rect width="1200" height="640" rx="24" fill="url(#bg)"/>
+  <text x="60" y="72" fill="#eef4f8" font-family="Arial,sans-serif" font-size="38" font-weight="700">Four subsystem names in the Windows kernel</text>
+  <text x="60" y="106" fill="#7f97a8" font-family="Consolas,monospace" font-size="17">_SUBSYSTEM_INFORMATION_TYPE in Windows Insider 29716, names from Microsoft's public symbols</text>
+
+  <g font-family="Consolas,monospace">
+    <!-- Win32 -->
+    <rect x="60" y="150" width="255" height="320" rx="16" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="80" y="222" fill="#5ab0ff" font-family="Arial,sans-serif" font-size="26" font-weight="700">0  Win32</text>
+    <text x="80" y="258" fill="#7f97a8" font-size="15">runtime</text>
+    <text x="80" y="284" fill="#e6edf3" font-size="18">ntdll.dll</text>
+    <text x="80" y="310" fill="#e6edf3" font-size="18">kernel32.dll</text>
+    <text x="80" y="346" fill="#7f97a8" font-size="15">system calls</text>
+    <text x="80" y="372" fill="#e6edf3" font-size="18">hundreds of services</text>
+    <text x="80" y="398" fill="#e6edf3" font-size="18">+ win32k for graphics</text>
+    <text x="80" y="446" fill="#5ab0ff" font-size="16">the Windows you know</text>
+
+    <!-- WSL -->
+    <rect x="335" y="150" width="255" height="320" rx="16" fill="#121820" stroke="#6f8496" stroke-width="2"/>
+    <text x="355" y="222" fill="#9fb3c4" font-family="Arial,sans-serif" font-size="26" font-weight="700">1  WSL</text>
+    <text x="355" y="258" fill="#7f97a8" font-size="15">kernel driver</text>
+    <text x="355" y="284" fill="#e6edf3" font-size="18">lxcore.sys</text>
+    <text x="355" y="310" fill="#e6edf3" font-size="18">(pico provider)</text>
+    <text x="355" y="346" fill="#7f97a8" font-size="15">system calls</text>
+    <text x="355" y="372" fill="#e6edf3" font-size="18">Linux ones, handled</text>
+    <text x="355" y="398" fill="#e6edf3" font-size="18">inside the kernel</text>
+    <text x="355" y="446" fill="#9fb3c4" font-size="16">the WSL 1 design</text>
+
+    <!-- NtBasic -->
+    <rect x="610" y="150" width="255" height="320" rx="16" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <rect x="745" y="162" width="108" height="26" rx="13" fill="#4ee59b"/>
+    <text x="799" y="180" text-anchor="middle" fill="#07120c" font-size="15" font-weight="700">preview</text>
+    <text x="630" y="222" fill="#4ee59b" font-family="Arial,sans-serif" font-size="26" font-weight="700">2  NtBasic</text>
+    <text x="630" y="258" fill="#7f97a8" font-size="15">runtime</text>
+    <text x="630" y="284" fill="#e6edf3" font-size="18">bpdll.dll</text>
+    <text x="630" y="310" fill="#e6edf3" font-size="18">ben.dll (optional)</text>
+    <text x="630" y="346" fill="#7f97a8" font-size="15">system calls</text>
+    <text x="630" y="372" fill="#e6edf3" font-size="18">29 in total</text>
+    <text x="630" y="398" fill="#e6edf3" font-size="18">no win32k at all</text>
+    <text x="630" y="446" fill="#4ee59b" font-size="16">a cage for helpers</text>
+
+    <!-- TrustedApp -->
+    <rect x="885" y="150" width="255" height="320" rx="16" fill="#1a1430" stroke="#b48cff" stroke-width="2"/>
+    <rect x="1020" y="162" width="108" height="26" rx="13" fill="#b48cff"/>
+    <text x="1074" y="180" text-anchor="middle" fill="#120b22" font-size="15" font-weight="700">preview</text>
+    <text x="905" y="222" fill="#b48cff" font-family="Arial,sans-serif" font-size="26" font-weight="700">3  TrustedApp</text>
+    <text x="905" y="258" fill="#7f97a8" font-size="15">likely runtime</text>
+    <text x="905" y="284" fill="#e6edf3" font-size="18">tprtdll.dll</text>
+    <text x="905" y="310" fill="#e6edf3" font-size="16">"Trusted App Runtime"</text>
+    <text x="905" y="346" fill="#7f97a8" font-size="15">system calls</text>
+    <text x="905" y="372" fill="#e6edf3" font-size="18">not verified in a</text>
+    <text x="905" y="398" fill="#e6edf3" font-size="18">running TrustedApp</text>
+    <text x="905" y="446" fill="#b48cff" font-size="16">possible link to VBS</text>
+  </g>
+
+  <rect x="60" y="522" width="1080" height="72" rx="16" fill="#1d1a10" stroke="#ffc857" stroke-width="2"/>
+  <text x="600" y="567" text-anchor="middle" fill="#ffc857" font-family="Arial,sans-serif" font-size="27">A subsystem number is a label, not a rating of how secure a process is.</text>
+</svg>

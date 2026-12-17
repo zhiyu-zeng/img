@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Where TrustedApp seems to live</title>
+  <desc id="desc">With VBS on, the hypervisor separates ordinary Windows in VTL0 from a secure environment in VTL1. Trustlets such as LsaIso.exe run in VTL1. The dotted box for TrustedApp is a hypothesis based on symbols and files.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070c14"/><stop offset="1" stop-color="#0f1a26"/></linearGradient>
+  </defs>
+  <rect width="1200" height="740" rx="24" fill="url(#bg)"/>
+  <text x="50" y="72" fill="#eef4f8" font-family="Arial,sans-serif" font-size="38" font-weight="700">Where might TrustedApp fit?</text>
+  <text x="50" y="106" fill="#a8bfd1" font-family="Consolas,monospace" font-size="19">Windows Insider 29716: the dotted box is a hypothesis.</text>
+
+  <g font-family="Consolas,monospace" font-size="17" fill="#e6edf3">
+    <rect x="50" y="130" width="1100" height="240" rx="18" fill="#130f22" stroke="#b48cff" stroke-width="2"/>
+    <text x="74" y="160" fill="#b48cff" font-family="Arial,sans-serif" font-size="19" font-weight="700">VTL1, the secure world</text>
+    <rect x="80" y="178" width="300" height="104" rx="14" fill="#1a1430" stroke="#b48cff" stroke-width="2"/>
+    <text x="100" y="210" fill="#b48cff" font-size="18">trustlets today</text>
+    <text x="100" y="238">LsaIso.exe, BioIso.exe</text>
+    <text x="100" y="264" fill="#c9b8f0">iumdll.dll, iumbase.dll</text>
+    <rect x="410" y="178" width="330" height="104" rx="14" fill="#1a1430" stroke="#b48cff" stroke-width="2" stroke-dasharray="9 6"/>
+    <text x="430" y="210" fill="#cbaaff" font-size="19">TrustedApp?</text>
+    <text x="430" y="238">not observed in the VM</text>
+    <text x="430" y="264" fill="#c9b8f0">clue: tprtdll.dll</text>
+    <rect x="770" y="178" width="350" height="104" rx="14" fill="#211a3a" stroke="#b48cff" stroke-width="2"/>
+    <text x="790" y="210" fill="#b48cff" font-size="18">secure kernel</text>
+    <text x="790" y="238">securekernel.exe</text>
+    <text x="790" y="264" fill="#c9b8f0">owns the secure memory</text>
+    <text x="600" y="339" text-anchor="middle" fill="#decfff" font-family="Arial,sans-serif" font-size="23">Credential Guard uses this environment to isolate sensitive information.</text>
+
+    <rect x="50" y="390" width="1100" height="250" rx="18" fill="#0c1624" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="74" y="420" fill="#5ab0ff" font-family="Arial,sans-serif" font-size="19" font-weight="700">VTL0, the normal world</text>
+    <rect x="80" y="436" width="250" height="92" rx="14" fill="#0f1e30" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="100" y="470" fill="#5ab0ff" font-size="18">ordinary processes</text>
+    <text x="100" y="500" fill="#9fc6ea">runtime: ntdll.dll</text>
+    <rect x="350" y="436" width="250" height="92" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="370" y="470" fill="#4ee59b" font-size="18">Basic processes</text>
+    <text x="370" y="500" fill="#a9e9c8">runtime: bpdll.dll</text>
+    <rect x="620" y="436" width="500" height="92" rx="14" fill="#1d1a10" stroke="#ffc857" stroke-width="2"/>
+    <text x="640" y="470" fill="#ffc857" font-size="18">my ordinary test process</text>
+    <text x="640" y="500" fill="#e6dcb8">could load tprtdll.dll here too</text>
+    <rect x="80" y="548" width="1040" height="72" rx="14" fill="#13263d" stroke="#5ab0ff" stroke-width="2"/>
+    <text x="100" y="578" fill="#5ab0ff" font-size="18">normal kernel, ntoskrnl.exe</text>
+    <text x="100" y="604" fill="#9fc6ea" font-size="18">manages ordinary Windows processes and their resources</text>
+  </g>
+
+  <rect x="50" y="660" width="1100" height="56" rx="14" fill="#151b22" stroke="#6f8496" stroke-width="2"/>
+  <text x="600" y="695" text-anchor="middle" fill="#9fb3c4" font-family="Consolas,monospace" font-size="18">Hyper-V hypervisor: keeps the two worlds apart</text>
+</svg>

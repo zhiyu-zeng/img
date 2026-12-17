@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" role="img" aria-labelledby="t d">
+  <title id="t">Who does what when you pick a photo?</title>
+  <desc id="d">In this example the broker opens the selected file, passes a read-only handle and receives a thumbnail back from the Basic helper over a pipe. The broker saves it separately.</desc>
+  <defs>
+    <g id="photo" stroke="#07131d" stroke-width="5" stroke-linejoin="round">
+      <rect width="148" height="148" rx="10" fill="#fff0da"/>
+      <rect x="10" y="10" width="128" height="117" rx="5" fill="#66cbb7" stroke-width="3"/>
+      <path d="M27 64 25 26 56 42Q75 36 92 42L123 26 121 67Q139 110 74 113Q11 110 27 64Z" fill="#ffb363"/>
+      <path d="M53 44 64 57 69 41 76 57 84 41 91 57 96 44" fill="#bd5532" stroke="none"/>
+      <path d="M27 70H120" fill="none"/>
+      <circle cx="52" cy="71" r="16" fill="#fff1cb"/><circle cx="96" cy="71" r="16" fill="#fff1cb"/>
+      <path d="M52 66V77M96 66V77M68 91Q73 100 82 91" fill="none"/>
+    </g>
+  </defs>
+  <rect width="960" height="522" rx="24" fill="#0b1321"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="480" y="59" font-size="36" font-weight="700" fill="#f3f6ff">One photo in, one thumbnail out</text>
+    <rect x="24" y="92" width="277" height="404" rx="18" fill="#11263d" stroke="#609cd6" stroke-width="2"/>
+    <rect x="659" y="92" width="277" height="404" rx="18" fill="#102a26" stroke="#45b591" stroke-width="2"/>
+    <text x="162" y="146" font-size="32" font-weight="700" fill="#75bfff">Broker</text>
+    <text x="797" y="146" font-size="32" font-weight="700" fill="#5ae5ae">Basic helper</text>
+    <use href="#photo" transform="translate(88 191) rotate(-6 74 74)"/>
+    <g stroke="#62c6a2" stroke-width="4" fill="none" stroke-linejoin="round">
+      <rect x="708" y="179" width="178" height="178" rx="12" stroke-dasharray="8 8"/>
+      <path d="M727 199 749 221V205M749 221H733M866 338 844 316H860M844 316V332"/>
+    </g>
+    <use href="#photo" transform="translate(758 228) scale(.53)"/>
+    <g fill="#eaf4fa" font-size="27">
+      <text x="162" y="400">Opens the photo,</text>
+      <text x="162" y="434">saves the result</text>
+      <text x="162" y="468">separately</text>
+      <text x="797" y="400">Reads pixels,</text>
+      <text x="797" y="434">makes a smaller</text>
+      <text x="797" y="468">copy in memory</text>
+    </g>
+    <g font-size="29" font-weight="700">
+      <text x="480" y="201" fill="#8dceff">Read-only handle</text>
+      <path d="M322 222H598V210L638 230 598 250V238H322Z" fill="#65b7ff"/>
+      <path d="M638 313H362V301L322 321 362 341V329H638Z" fill="#5ae5ae"/>
+      <text x="480" y="381" fill="#9ceace">Thumbnail</text>
+      <text x="480" y="419" fill="#9ceace" font-size="27" font-weight="400">back over a pipe</text>
+    </g>
+  </g>
+</svg>

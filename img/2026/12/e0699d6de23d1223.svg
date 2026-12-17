@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t d">
+  <title id="t">What can the helper do with cat.jpg?</title>
+  <desc id="d">With just the filename, a Basic process cannot open the picture. With a read-only handle it can read but not edit it. A read-write handle also permits editing.</desc>
+  <rect width="960" height="470" rx="24" fill="#0b1321"/>
+  <g font-family="Arial,sans-serif">
+    <text x="42" y="64" font-size="37" fill="#f4f8fc" font-weight="700">Same cat, different permissions</text>
+    <path d="M44 148H916M44 243H916M44 337H916" stroke="#2c455b" stroke-width="2"/>
+    <g fill="#a2bfd4" font-size="26">
+      <text x="44" y="124">What the helper gets</text>
+      <text x="603" y="124" text-anchor="middle">Read it?</text>
+      <text x="809" y="124" text-anchor="middle">Edit it?</text>
+    </g>
+    <g fill="#e1ecf7" font-size="31" font-weight="700">
+      <text x="44" y="206">Just the filename</text>
+      <text x="44" y="301">Read-only handle</text>
+      <text x="44" y="395">Read-write handle</text>
+    </g>
+    <g text-anchor="middle" font-weight="700" font-size="30">
+      <g fill="#3d1f29" stroke="#e67473" stroke-width="2">
+        <rect x="533" y="169" width="140" height="54" rx="14"/>
+        <rect x="739" y="169" width="140" height="54" rx="14"/>
+        <rect x="739" y="264" width="140" height="54" rx="14"/>
+      </g>
+      <g fill="#ffafa9">
+        <text x="603" y="206">No</text><text x="809" y="206">No</text><text x="809" y="301">No</text>
+      </g>
+      <g fill="#0e3429" stroke="#4acb95" stroke-width="2">
+        <rect x="533" y="264" width="140" height="54" rx="14"/>
+        <rect x="533" y="358" width="140" height="54" rx="14"/>
+        <rect x="739" y="358" width="140" height="54" rx="14"/>
+      </g>
+      <g fill="#77f0bb">
+        <text x="603" y="301">Yes</text><text x="603" y="395">Yes</text><text x="809" y="395">Yes</text>
+      </g>
+    </g>
+  </g>
+</svg>

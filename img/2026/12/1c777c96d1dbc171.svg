@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">The whole menu: 29 system calls</title>
+  <desc id="desc">The 29 system calls of the Basic table in build 29716, grouped into memory, threads, waiting, handles, exceptions, runtime plumbing and time, next to a list of common things a Basic process cannot ask for.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070c14"/><stop offset="1" stop-color="#0f1a26"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" rx="24" fill="url(#bg)"/>
+  <text x="50" y="72" fill="#eef4f8" font-family="Arial,sans-serif" font-size="34" font-weight="700">the whole menu: 29 system calls</text>
+  <text x="50" y="106" fill="#7f97a8" font-family="Consolas,monospace" font-size="17">everything a Basic thread can ask the kernel for in build 29716 (kernel names start with NtBp)</text>
+
+  <g font-family="Consolas,monospace" font-size="17" fill="#d9f5e7">
+    <!-- column A -->
+    <rect x="50" y="140" width="370" height="218" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="70" y="168" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">memory (7)</text>
+    <text x="70" y="196">AllocateVirtualMemoryEx</text>
+    <text x="70" y="220">FreeVirtualMemory</text>
+    <text x="70" y="244">ProtectVirtualMemory</text>
+    <text x="70" y="268">QueryVirtualMemory</text>
+    <text x="70" y="292">MapViewOfSectionEx</text>
+    <text x="70" y="316">UnmapViewOfSectionEx</text>
+    <text x="70" y="340">FlushInstructionCache</text>
+
+    <rect x="50" y="372" width="370" height="122" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="70" y="400" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">threads and the process (3)</text>
+    <text x="70" y="428">CreateThreadEx</text>
+    <text x="70" y="452">TerminateThread</text>
+    <text x="70" y="476">TerminateProcess</text>
+
+    <rect x="50" y="508" width="370" height="98" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="70" y="536" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">exceptions (2)</text>
+    <text x="70" y="564">RaiseException</text>
+    <text x="70" y="588">ContinueEx</text>
+
+    <rect x="50" y="620" width="370" height="98" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="70" y="648" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">time and CPU (2)</text>
+    <text x="70" y="676">QueryPerformanceCounter</text>
+    <text x="70" y="700">GetCurrentProcessorNumberEx</text>
+
+    <!-- column B -->
+    <rect x="440" y="140" width="370" height="242" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="460" y="168" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">waiting and signalling (8)</text>
+    <text x="460" y="196">WaitForSingleObject</text>
+    <text x="460" y="220">WaitForMultipleObjects</text>
+    <text x="460" y="244">SetEventEx</text>
+    <text x="460" y="268">ResetEvent</text>
+    <text x="460" y="292">AlertThreadByThreadIdEx</text>
+    <text x="460" y="316">WaitForAlertByThreadId</text>
+    <text x="460" y="340">DelayExecution</text>
+    <text x="460" y="364">TestAlert</text>
+
+    <rect x="440" y="396" width="370" height="146" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="460" y="424" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">handles it already holds (4)</text>
+    <text x="460" y="452">ReadFile</text>
+    <text x="460" y="476">WriteFile</text>
+    <text x="460" y="500">FlushBuffersFile</text>
+    <text x="460" y="524">Close</text>
+
+    <rect x="440" y="556" width="370" height="122" rx="14" fill="#0f2219" stroke="#4ee59b" stroke-width="2"/>
+    <text x="460" y="584" fill="#4ee59b" font-family="Arial,sans-serif" font-size="19" font-weight="700">runtime plumbing (3)</text>
+    <text x="460" y="612">ManageProcessTlsInformation</text>
+    <text x="460" y="636">ZeroTlsCellThread</text>
+    <text x="460" y="660">ManageProcessDynamicFunctionTable</text>
+  </g>
+
+  <g font-family="Consolas,monospace" font-size="17" fill="#ffd0d0">
+    <rect x="840" y="140" width="310" height="578" rx="14" fill="#2a1316" stroke="#ff6b6b" stroke-width="2"/>
+    <text x="860" y="168" fill="#ff6b6b" font-family="Arial,sans-serif" font-size="19" font-weight="700">not on the menu</text>
+    <text x="860" y="214">x  open or create a file</text>
+    <text x="860" y="266">x  touch the registry</text>
+    <text x="860" y="318">x  start a process</text>
+    <text x="860" y="370">x  open another process</text>
+    <text x="860" y="422">x  duplicate a handle</text>
+    <text x="860" y="474">x  create a section</text>
+    <text x="860" y="526">x  device I/O control</text>
+    <text x="860" y="578">x  ALPC calls</text>
+    <text x="860" y="630">x  open a socket</text>
+    <text x="860" y="682">x  windows and graphics</text>
+  </g>
+</svg>

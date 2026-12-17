@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 558" role="img" aria-labelledby="t d">
+  <title id="t">How a Basic process starts</title>
+  <desc id="d">The broker chooses the resources, Windows creates a Basic process with its own runtime, then the helper uses the prepared libraries and handles.</desc>
+  <rect width="960" height="558" rx="24" fill="#0b1321"/>
+  <g font-family="Arial,sans-serif">
+    <text x="46" y="63" fill="#f5f9ff" font-size="36" font-weight="700">Before the first line of your program</text>
+    <path d="M77 166V458" stroke="#5e7894" stroke-width="4" stroke-dasharray="7 6"/>
+    <g stroke-width="2">
+      <rect x="152" y="99" width="773" height="122" rx="18" fill="#11263d" stroke="#4878a0"/>
+      <rect x="152" y="250" width="773" height="122" rx="18" fill="#2c2317" stroke="#947448"/>
+      <rect x="152" y="401" width="773" height="122" rx="18" fill="#102a26" stroke="#328469"/>
+    </g>
+    <g font-weight="700" font-size="31">
+      <circle cx="77" cy="160" r="34" fill="#6dbdff"/>
+      <circle cx="77" cy="311" r="34" fill="#ffd27c"/>
+      <circle cx="77" cy="462" r="34" fill="#63e7ad"/>
+      <g fill="#0b1321" text-anchor="middle">
+        <text x="77" y="171">1</text><text x="77" y="322">2</text><text x="77" y="473">3</text>
+      </g>
+      <text x="184" y="148" fill="#87c8ff">The broker packs the bag</text>
+      <text x="184" y="299" fill="#ffd27c">Windows sets up the child</text>
+      <text x="184" y="450" fill="#63e7ad">The Basic helper gets to work</text>
+    </g>
+    <g font-size="26" fill="#e8f0f5">
+      <text x="184" y="191">Chooses the handles and libraries, including optional ben.dll.</text>
+      <text x="184" y="342">Marks the process as Basic and supplies bpdll.dll.</text>
+      <text x="184" y="493">Uses the prepared libraries and the handles it received.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" role="img" aria-labelledby="t d">
+  <title id="t">Notes from the preview VM</title>
+  <desc id="d">On Windows 11 Insider build 29716.1001, I sent 600,000 random requests in three runs, tried 15,000 launch variations, compared 4,096 graphics numbers and checked four parent configurations. These are sample sizes, not guarantees.</desc>
+  <rect width="960" height="552" rx="24" fill="#0b1321"/>
+  <g font-family="Arial,sans-serif">
+    <text x="42" y="63" fill="#f3f7fa" font-size="37" font-weight="700">My Windows 11 lab notebook</text>
+    <text x="44" y="107" fill="#b2c5d9" font-size="24">Build 29716.1001  /  x64  /  Hyper-V  /  VBS enabled</text>
+    <path d="M42 139H918M42 235H918M42 331H918M42 427H918" stroke="#304765" stroke-width="2"/>
+    <g font-size="38" font-weight="700" text-anchor="end" fill="#73c4ff">
+      <text x="226" y="200">600,000</text><text x="226" y="296">15,000</text>
+      <text x="226" y="392">4,096</text><text x="226" y="488">4</text>
+    </g>
+    <g font-size="28" font-weight="700" fill="#e9f2fc">
+      <text x="274" y="179">Random requests</text>
+      <text x="274" y="275">Launch variations</text>
+      <text x="274" y="371">Numbers in the graphics range</text>
+      <text x="274" y="467">Parent configurations</text>
+    </g>
+    <g font-size="24" fill="#92debe">
+      <text x="274" y="214">Three runs, no escape observed.</text>
+      <text x="274" y="310">946 of those launches produced a Basic child.</text>
+      <text x="274" y="406">Results matched the control with win32k disabled.</text>
+      <text x="274" y="502">Container, low integrity and two child restrictions.</text>
+    </g>
+  </g>
+</svg>

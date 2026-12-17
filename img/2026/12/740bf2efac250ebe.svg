@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" role="img" aria-labelledby="t d">
+  <title id="t">Two different things to count</title>
+  <desc id="d">165 dots for API names in the November Chromium compatibility list. 29 blocks for kernel services in the Windows 29716 Basic table. There is no one-to-one relationship.</desc>
+  <defs>
+    <pattern id="api" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="6.4" fill="#66bbff"/>
+    </pattern>
+    <pattern id="call" width="44" height="44" patternUnits="userSpaceOnUse">
+      <rect x="6" y="6" width="32" height="32" rx="7" fill="#57e4ad"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="478" rx="24" fill="#0a111d"/>
+  <rect x="20" y="20" width="448" height="438" rx="18" fill="#11263d" stroke="#335877" stroke-width="2"/>
+  <rect x="492" y="20" width="448" height="438" rx="18" fill="#102a26" stroke="#246453" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-weight="700">
+    <g fill="#ecf6ff" font-size="32">
+      <text x="244" y="73">Chromium's test</text>
+      <text x="716" y="73">Windows kernel</text>
+    </g>
+    <g font-size="74">
+      <text x="244" y="155" fill="#66bbff">165</text>
+      <text x="716" y="155" fill="#57e4ad">29</text>
+    </g>
+    <g font-size="30">
+      <text x="244" y="193" fill="#bedaff">Windows API names</text>
+      <text x="716" y="193" fill="#b4f4da">Basic system calls</text>
+    </g>
+  </g>
+  <g transform="translate(94 214)">
+    <rect width="300" height="220" fill="url(#api)"/>
+  </g>
+  <g transform="translate(584 214)">
+    <path d="M0 0H264V176H220V220H0Z" fill="url(#call)"/>
+  </g>
+</svg>

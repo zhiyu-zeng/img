@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 492" role="img" aria-labelledby="t d">
+  <title id="t">A Windows event is not a product verdict</title>
+  <desc id="d">In the lab the Basic child returned subsystem type 2, and Windows reported process and thread activity. Whether an endpoint product alerts on a particular activity was not tested.</desc>
+  <rect width="960" height="492" rx="24" fill="#0b1321"/>
+  <g font-family="Arial,sans-serif">
+    <text x="43" y="63" fill="#f6faff" font-size="36" font-weight="700">What did I actually observe?</text>
+    <g fill="#11263d">
+      <rect x="31" y="93" width="898" height="111" rx="14"/>
+      <rect x="31" y="220" width="898" height="111" rx="14"/>
+      <rect x="31" y="347" width="898" height="111" rx="14" fill="#2c2317"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+      <g stroke="#70d7ab">
+        <circle cx="95" cy="149" r="29"/><path d="M81 149 91 159 109 137"/>
+        <circle cx="95" cy="276" r="29"/><path d="M81 276 91 286 109 264"/>
+      </g>
+      <circle cx="95" cy="403" r="29" stroke="#ffd787"/>
+    </g>
+    <text x="95" y="415" text-anchor="middle" font-size="35" font-weight="700" fill="#ffd787">?</text>
+    <g font-size="29" font-weight="700" fill="#8fd5ff">
+      <text x="159" y="140">Which subsystem did Windows report?</text>
+      <text x="159" y="267">Did Windows report activity?</text>
+      <text x="159" y="394" fill="#ffd787">Would a particular EDR raise an alert?</text>
+    </g>
+    <g font-size="26" fill="#e4edf5">
+      <text x="159" y="178">Type 2 for my suspended Basic child.</text>
+      <text x="159" y="305">I saw process creation, thread starts and thread stops.</text>
+      <text x="159" y="432">I didn't test alert decisions across products.</text>
+    </g>
+  </g>
+</svg>
