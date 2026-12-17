@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1206" viewBox="0 0 640 1206" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t">
+<title id="t">The pivot chain: ten calls through VulnCheck Package Intelligence, each taking the identifier the previous response supplied</title>
+<rect width="640" height="1206" rx="12" fill="#0f172a"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker></defs>
+<text x="42" y="14" font-size="11" fill="#34d399">in: CVE-2026-109618, from the research post</text>
+<rect x="20" y="16" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="16" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="60.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">0</text>
+<text x="78" y="38" font-size="14" font-weight="600" fill="#e2e8f0">Hop 0: What the sensors saw</text>
+<text x="78" y="58" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /v3/index/vulncheck-kev?cve=</text>
+<text x="78" y="77" font-size="11" fill="#94a3b8">out: first-seen, KEV date_added</text>
+<line x1="43" y1="90" x2="43" y2="134" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="117.0" font-size="11" fill="#34d399">in: the SBOM purl, from the engineer&#x27;s own inventory</text>
+<rect x="20" y="136" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="136" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">1</text>
+<text x="78" y="158" font-size="14" font-weight="600" fill="#e2e8f0">Hop 1: Is this version affected?</text>
+<text x="78" y="178" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/packages?purl=</text>
+<text x="78" y="197" font-size="11" fill="#94a3b8">out: CVE ids, fixed_version, remediations[], upgrade[]</text>
+<line x1="43" y1="210" x2="43" y2="254" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="237.0" font-size="11" fill="#34d399">in: CVE-2026-109618, from hop 1&#x27;s vulnerabilities[]</text>
+<rect x="20" y="256" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="256" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="300.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">2</text>
+<text x="78" y="278" font-size="14" font-weight="600" fill="#e2e8f0">Hop 2: What else does this CVE hit?</text>
+<text x="78" y="298" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/vulnerabilities/{id}/packages</text>
+<text x="78" y="317" font-size="11" fill="#94a3b8">out: per-distro rows, _meta.coverage</text>
+<line x1="43" y1="330" x2="43" y2="374" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="357.0" font-size="11" fill="#34d399">in: the Ubuntu row&#x27;s purl from hop 2, plus the host&#x27;s own version</text>
+<rect x="20" y="376" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="376" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="420.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">3</text>
+<text x="78" y="398" font-size="14" font-weight="600" fill="#e2e8f0">Hop 3: Same question, told what you can install</text>
+<text x="78" y="418" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/packages?purl=…&amp;entitlements=ubuntu-pro</text>
+<text x="78" y="437" font-size="11" fill="#94a3b8">out: fixed_version from null to a version, upgrade[].entitlement</text>
+<line x1="43" y1="450" x2="43" y2="494" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="477.0" font-size="11" fill="#34d399">in: an ecosystem id from hop 2&#x27;s _meta.coverage</text>
+<rect x="20" y="496" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="496" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="540.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">4</text>
+<text x="78" y="518" font-size="14" font-weight="600" fill="#e2e8f0">Hop 4: What do you cover, and how fresh is it?</text>
+<text x="78" y="538" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/ecosystems/{eco}</text>
+<text x="78" y="557" font-size="11" fill="#94a3b8">out: features.browse, releases[], last_published, package_count</text>
+<line x1="43" y1="570" x2="43" y2="614" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="597.0" font-size="11" fill="#34d399">in: name and release from hop 1&#x27;s ecosystem_detail</text>
+<rect x="20" y="616" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="616" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="660.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">5</text>
+<text x="78" y="638" font-size="14" font-weight="600" fill="#e2e8f0">Hop 5: Browse the siblings</text>
+<text x="78" y="658" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/ecosystems/{eco}/packages?name=…&amp;release=…</text>
+<text x="78" y="677" font-size="11" fill="#94a3b8">out: sibling versions, cves[], purl[0]</text>
+<line x1="43" y1="690" x2="43" y2="734" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="717.0" font-size="11" fill="#34d399">in: a file hash from the scan; matches[].purl feeds hop 1&#x27;s route again</text>
+<rect x="20" y="736" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="736" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="780.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">6</text>
+<text x="78" y="758" font-size="14" font-weight="600" fill="#e2e8f0">Hop 6: The sidecar&#x27;s source tree</text>
+<text x="78" y="778" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/files?hash=  then  …/packages?purl=</text>
+<text x="78" y="797" font-size="11" fill="#94a3b8">out: matches[].purl, evidence</text>
+<line x1="43" y1="810" x2="43" y2="854" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="837.0" font-size="11" fill="#34d399">in: a purl from package-lock.json</text>
+<rect x="20" y="856" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="856" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="900.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">6b</text>
+<text x="78" y="878" font-size="14" font-weight="600" fill="#e2e8f0">Hop 6b: The dependency with no CVE</text>
+<text x="78" y="898" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/packages?purl=  (an npm purl)</text>
+<text x="78" y="917" font-size="11" fill="#94a3b8">out: reputation.malicious.ids, vulnerabilities: []</text>
+<line x1="43" y1="930" x2="43" y2="974" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="957.0" font-size="11" fill="#34d399">in: every purl and hash from hops 1 to 6, in one request</text>
+<rect x="20" y="976" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="976" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="1020.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">7</text>
+<text x="78" y="998" font-size="14" font-weight="600" fill="#e2e8f0">Hop 7: The whole SBOM at once</text>
+<text x="78" y="1018" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">POST …/packages/batch,  POST …/files/batch</text>
+<text x="78" y="1037" font-size="11" fill="#94a3b8">out: the same records, _meta.matched and unmatched</text>
+<line x1="43" y1="1050" x2="43" y2="1094" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+<text x="56" y="1077.0" font-size="11" fill="#34d399">in: nothing: unauthenticated</text>
+<rect x="20" y="1096" width="600" height="74" rx="8" fill="#1e293b" stroke="#334155"/>
+<rect x="20" y="1096" width="46" height="74" rx="8" fill="#34d399" opacity="0.15"/>
+<text x="43" y="1140.0" text-anchor="middle" font-size="19" font-weight="700" fill="#34d399">8</text>
+<text x="78" y="1118" font-size="14" font-weight="600" fill="#e2e8f0">Hop 8: Can I trust today&#x27;s answer?</text>
+<text x="78" y="1138" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#bfdbfe">GET /package-intel/v1/status</text>
+<text x="78" y="1157" font-size="11" fill="#94a3b8">out: datasets[].last_published for every ecosystem touched</text>
+<text x="620" y="1198" text-anchor="end" font-size="10" fill="#94a3b8">VulnCheck Package Intelligence, /package-intel/v1, captured November 30th to December 1st, 2026</text>
+</svg>
