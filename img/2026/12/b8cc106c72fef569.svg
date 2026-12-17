@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-label="Chain: SIN-Q126-03 hardcoded AES keys plus SIN-Q126-02 User ID leak equals SIN-Q126-01 full sensor takeover, which allows reading live and historical glucose and writing the sensor calibration.">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<!-- card A -->
+<rect x="40" y="60" width="430" height="230" rx="18" fill="#fff" stroke="#cfcfcf" stroke-width="3"/>
+<text x="80" y="118" font-size="23" font-weight="700" fill="#6b6b6b" letter-spacing="1.5">SIN-Q126-03</text>
+<text x="80" y="178" font-size="36" font-weight="700" fill="#1a1a1a">Hardcoded AES keys</text>
+<text x="80" y="222" font-size="25" fill="#6b6b6b">Shipped in the Android app,</text>
+<text x="80" y="256" font-size="25" fill="#6b6b6b">the same for every sensor</text>
+<!-- plus -->
+<text x="520" y="196" font-size="64" font-weight="300" fill="#1a1a1a" text-anchor="middle">+</text>
+<!-- card B -->
+<rect x="570" y="60" width="430" height="230" rx="18" fill="#fff" stroke="#cfcfcf" stroke-width="3"/>
+<text x="610" y="118" font-size="23" font-weight="700" fill="#6b6b6b" letter-spacing="1.5">SIN-Q126-02</text>
+<text x="610" y="178" font-size="36" font-weight="700" fill="#1a1a1a">User ID leak</text>
+<text x="610" y="222" font-size="25" fill="#6b6b6b">The sensor returns it after</text>
+<text x="610" y="256" font-size="25" fill="#6b6b6b">a failed authentication</text>
+<!-- equals -->
+<text x="1050" y="196" font-size="64" font-weight="300" fill="#1a1a1a" text-anchor="middle">=</text>
+<!-- card C -->
+<rect x="1100" y="60" width="460" height="230" rx="18" fill="#1a1a1a"/>
+<text x="1140" y="118" font-size="23" font-weight="700" fill="#f0882a" letter-spacing="1.5">SIN-Q126-01</text>
+<text x="1140" y="178" font-size="36" font-weight="700" fill="#fff">Full sensor takeover</text>
+<text x="1140" y="222" font-size="25" fill="#d6d6d6">The sensor can't tell us apart</text>
+<text x="1140" y="256" font-size="25" fill="#d6d6d6">from the official app</text>
+<!-- outcomes -->
+<path d="M1330,290 V335 H630 V380" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+<path d="M1260,335 V380" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+<path d="M1260,335 H1330" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="330" y="380" width="600" height="190" rx="18" fill="#f0882a" fill-opacity="0.12" stroke="#f0882a" stroke-width="3"/>
+<text x="370" y="434" font-size="23" font-weight="700" fill="#c0611a" letter-spacing="1.5">IMPACT 01 · READ</text>
+<text x="370" y="490" font-size="32" font-weight="700" fill="#1a1a1a">Glucose data exfiltration</text>
+<text x="370" y="532" font-size="25" fill="#6b6b6b">Live readings and days of stored history</text>
+<rect x="960" y="380" width="600" height="190" rx="18" fill="#f0882a" fill-opacity="0.12" stroke="#f0882a" stroke-width="3"/>
+<text x="1000" y="434" font-size="23" font-weight="700" fill="#c0611a" letter-spacing="1.5">IMPACT 02 · WRITE</text>
+<text x="1000" y="490" font-size="32" font-weight="700" fill="#1a1a1a">Calibration tampering</text>
+<text x="1000" y="532" font-size="25" fill="#6b6b6b">Wrong glucose values until restored</text>
+</g>
+</svg>
