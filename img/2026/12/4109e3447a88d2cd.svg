@@ -1,0 +1,130 @@
+<svg width="100%" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="screen"><rect x="217" y="47" width="246" height="446" rx="28"/></clipPath>
+<linearGradient id="threat" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#E24B4A" stop-opacity="0.0"/>
+<stop offset="100%" stop-color="#E24B4A" stop-opacity="0.35"/>
+</linearGradient>
+<!-- Titanium frame gradient -->
+<linearGradient id="titanium" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#8a8a8a"/>
+<stop offset="30%" stop-color="#6e6e6e"/>
+<stop offset="50%" stop-color="#9a9a9a"/>
+<stop offset="70%" stop-color="#6e6e6e"/>
+<stop offset="100%" stop-color="#858585"/>
+</linearGradient>
+<linearGradient id="titanium-edge" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#aaa"/>
+<stop offset="50%" stop-color="#767676"/>
+<stop offset="100%" stop-color="#aaa"/>
+</linearGradient>
+</defs>
+
+<style>
+@keyframes pulse { 0%,100%{opacity:.15} 50%{opacity:.45} }
+@keyframes scanline { 0%{transform:translateY(-450px)} 100%{transform:translateY(450px)} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes drift { 0%{transform:translateY(0)} 100%{transform:translateY(-8px)} }
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-scan, .anim-blink, .anim-drift { animation: none !important; }
+}
+.anim-pulse { animation: pulse 2.5s ease-in-out infinite; }
+.anim-scan { animation: scanline 3s linear infinite; }
+.anim-blink { animation: blink 1.2s step-end infinite; }
+.anim-drift { animation: drift 2s ease-in-out infinite alternate; }
+</style>
+
+<!-- iPhone 15 Pro Max body -->
+<!-- Outer titanium frame -->
+<rect x="207" y="35" width="266" height="460" rx="38" fill="url(#titanium)" stroke="url(#titanium-edge)" stroke-width="2"/>
+<!-- Inner black bezel -->
+<rect x="212" y="40" width="256" height="450" rx="34" fill="#0a0a0c"/>
+<!-- Subtle inner edge highlight -->
+<rect x="212" y="40" width="256" height="450" rx="34" fill="none" stroke="#333" stroke-width="0.3"/>
+
+<!-- Side button (power) right side -->
+<rect x="473" y="140" width="3" height="40" rx="1.5" fill="#777" opacity="0.6"/>
+<!-- Volume buttons left side -->
+<rect x="204" y="135" width="3" height="28" rx="1.5" fill="#777" opacity="0.6"/>
+<rect x="204" y="172" width="3" height="28" rx="1.5" fill="#777" opacity="0.6"/>
+<!-- Action button left side -->
+<rect x="204" y="108" width="3" height="16" rx="1.5" fill="#777" opacity="0.6"/>
+
+<!-- Screen -->
+<g clip-path="url(#screen)">
+<rect x="217" y="47" width="246" height="446" fill="#0d0d12"/>
+
+<!-- Red pulse overlay -->
+<rect x="217" y="47" width="246" height="446" fill="url(#threat)" class="anim-pulse"/>
+
+<!-- Scanline -->
+<g class="anim-scan" opacity="0.08">
+<rect x="217" y="270" width="246" height="2" fill="#E24B4A"/>
+</g>
+
+<!-- Dynamic Island -->
+<rect x="308" y="54" width="64" height="22" rx="11" fill="#0a0a0c"/>
+<!-- Camera dot inside Dynamic Island -->
+<circle cx="352" cy="65" r="4" fill="#0f0f14" stroke="#1a1a20" stroke-width="0.5"/>
+<circle cx="352" cy="65" r="2" fill="#111116"/>
+
+<!-- Status bar -->
+<text x="232" y="62" font-family="sans-serif" font-size="8" fill="#888" font-weight="500" opacity="0.5">9:41</text>
+<text x="446" y="62" text-anchor="end" font-family="sans-serif" font-size="7" fill="#888" opacity="0.4">●●●●</text>
+
+<!-- Exploit chain text — mmap above IOSurface -->
+<text x="237" y="105" font-family="monospace" font-size="9" fill="#E24B4A" opacity="0.7">CVE-2024-23222</text>
+<text x="237" y="119" font-family="monospace" font-size="9" fill="#85B7EB" opacity="0.5">WebKit type confusion</text>
+<text x="237" y="143" font-family="monospace" font-size="9" fill="#5DCAA5" opacity="0.6">0xfeedfacf Mach-O loaded</text>
+<text x="237" y="157" font-family="monospace" font-size="9" fill="#5DCAA5" opacity="0.4">shellcode: _start(ctx)</text>
+<text x="237" y="181" font-family="monospace" font-size="9" fill="#5DCAA5" opacity="0.5">mmap(0,0x8000,RW,ANON)</text>
+<text x="237" y="195" font-family="monospace" font-size="9" fill="#5DCAA5" opacity="0.4">sigaction(SIGSEGV, ...)</text>
+<text x="237" y="219" font-family="monospace" font-size="9" fill="#EF9F27" opacity="0.6">IOSurface kR/W acquired</text>
+<text x="237" y="233" font-family="monospace" font-size="9" fill="#EF9F27" opacity="0.4">PPL bypass via GPU cmd</text>
+<text x="237" y="257" font-family="monospace" font-size="9" fill="#E24B4A" opacity="0.7">AMFI patched</text>
+<text x="237" y="271" font-family="monospace" font-size="9" fill="#E24B4A" opacity="0.5">developer_mode = 1</text>
+<text x="237" y="285" font-family="monospace" font-size="9" fill="#E24B4A" opacity="0.4">security_research = 1</text>
+<text x="237" y="309" font-family="monospace" font-size="9" fill="#F09595" opacity="0.5">entitlements injected</text>
+<text x="237" y="323" font-family="monospace" font-size="9" fill="#F09595" opacity="0.4">task_for_pid enabled</text>
+<text x="237" y="347" font-family="monospace" font-size="9" fill="#AFA9EC" opacity="0.6">implant deploying...</text>
+<text x="237" y="361" font-family="monospace" font-size="9" fill="#AFA9EC" opacity="0.4">powerd → C2 callback</text>
+
+<g class="anim-drift">
+<text x="237" y="389" font-family="monospace" font-size="9" fill="#888" opacity="0.25">stabilizing process...</text>
+</g>
+
+<!-- Bottom status -->
+<rect x="217" y="430" width="246" height="63" fill="#0d0d12" opacity="0.85"/>
+<text x="340" y="458" text-anchor="middle" font-family="monospace" font-size="10" fill="#E24B4A" class="anim-blink">● device compromised</text>
+
+<!-- Home indicator bar (gesture bar) -->
+<rect x="305" y="478" width="70" height="4" rx="2" fill="#555" opacity="0.4"/>
+</g>
+
+<!-- Leader lines (left) -->
+<g opacity="0.5">
+<line x1="155" y1="100" x2="215" y2="115" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="155" y1="190" x2="215" y2="190" stroke="#5DCAA5" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="155" y1="345" x2="215" y2="350" stroke="#AFA9EC" stroke-width="0.5" stroke-dasharray="3 3"/>
+</g>
+
+<!-- Leader lines (right) -->
+<g opacity="0.5">
+<line x1="525" y1="150" x2="465" y2="155" stroke="#5DCAA5" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="525" y1="230" x2="465" y2="230" stroke="#EF9F27" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="525" y1="270" x2="465" y2="270" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="3 3"/>
+</g>
+
+<!-- Labels (left) -->
+<text x="143" y="104" text-anchor="end" font-family="sans-serif" font-size="11" fill="#E24B4A" font-weight="500" opacity="0.8">WebKit exploit</text>
+<text x="143" y="194" text-anchor="end" font-family="sans-serif" font-size="11" fill="#5DCAA5" font-weight="500" opacity="0.8">Shellcode loader</text>
+<text x="143" y="349" text-anchor="end" font-family="sans-serif" font-size="11" fill="#AFA9EC" font-weight="500" opacity="0.8">Implant</text>
+
+<!-- Labels (right) -->
+<text x="537" y="154" text-anchor="start" font-family="sans-serif" font-size="11" fill="#5DCAA5" font-weight="500" opacity="0.8">Mach-O loader</text>
+<text x="537" y="234" text-anchor="start" font-family="sans-serif" font-size="11" fill="#EF9F27" font-weight="500" opacity="0.8">Kernel R/W</text>
+<text x="537" y="274" text-anchor="start" font-family="sans-serif" font-size="11" fill="#E24B4A" font-weight="500" opacity="0.8">AMFI bypass</text>
+
+<!-- Title -->
+<text x="340" y="530" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#888" font-weight="500">Coruna - full chain iOS exploit</text>
+</svg>
