@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1520" viewBox="0 0 1400 1520" role="img" aria-labelledby="title desc">
+  <title id="title">Connexion RFB et contournement de l’authentification SRP</title>
+  <desc id="desc">Diagramme de séquence entre le client et screensharingd, depuis la négociation RFB jusqu’au SecurityResult égal à zéro.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="clientHeader" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="serverHeader" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .header { font: 700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #fff; }
+      .header-sub { font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #dbeafe; letter-spacing: .05em; }
+      .step { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .message { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .code { font: 600 17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1e3a8a; }
+      .detail { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .card-title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .card-text { font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .badge { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .03em; }
+
+      @media (prefers-color-scheme: dark) {
+        #background stop:first-child { stop-color: #070b14; }
+        #background stop:last-child { stop-color: #111827; }
+        #clientHeader stop:first-child { stop-color: #1d4ed8; }
+        #clientHeader stop:last-child { stop-color: #1e40af; }
+        #serverHeader stop:first-child { stop-color: #334155; }
+        #serverHeader stop:last-child { stop-color: #020617; }
+
+        .title, .message { fill: #f8fafc; }
+        .subtitle, .step, .detail { fill: #cbd5e1; }
+        .code { fill: #93c5fd; }
+
+        line[stroke="#94a3b8"] { stroke: #64748b; }
+        rect[fill="#fff"] { fill: #111827; stroke: #475569; }
+        rect[fill="#eff6ff"] { fill: #102145; stroke: #3b82f6; }
+        rect[fill="#dbeafe"] { fill: #172554; }
+        rect[fill="#fffbeb"] { fill: #2b210b; stroke: #d97706; }
+        rect[fill="#fff1f2"] { fill: #32131c; stroke: #fb7185; }
+        rect[fill="#ecfdf5"] { fill: #09271c; stroke: #22c55e; }
+
+        text[fill="#1d4ed8"] { fill: #93c5fd; }
+        text[fill="#be123c"], text[fill="#9f1239"] { fill: #fda4af; }
+        text[fill="#b45309"], text[fill="#92400e"] { fill: #fbbf24; }
+        text[fill="#166534"] { fill: #86efac; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1520" fill="url(#background)"/>
+
+  <text x="700" y="58" text-anchor="middle" class="title">Connexion RFB/SRP vulnérable</text>
+  <text x="700" y="90" text-anchor="middle" class="subtitle">macOS 26.6 — du premier paquet RFB à SecurityResult = 0</text>
+
+  <!-- Participants -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="125" width="330" height="92" rx="18" fill="url(#clientHeader)"/>
+    <rect x="970" y="125" width="330" height="92" rx="18" fill="url(#serverHeader)"/>
+  </g>
+  <text x="265" y="165" text-anchor="middle" class="header">Client RFB</text>
+  <text x="265" y="192" text-anchor="middle" class="header-sub">POC PYTHON</text>
+  <text x="1135" y="165" text-anchor="middle" class="header">screensharingd</text>
+  <text x="1135" y="192" text-anchor="middle" class="header-sub">SERVEUR VULNÉRABLE</text>
+
+  <!-- Lifelines -->
+  <line x1="265" y1="217" x2="265" y2="1435" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 9"/>
+  <line x1="1135" y1="217" x2="1135" y2="1435" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 9"/>
+
+  <!-- 1: version -->
+  <text x="62" y="275" class="step">01</text>
+  <line x1="1118" y1="282" x2="282" y2="282" stroke="#475569" stroke-width="3" marker-end="url(#arrowSlate)"/>
+  <rect x="500" y="242" width="400" height="67" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <text x="700" y="268" text-anchor="middle" class="message">Version du protocole</text>
+  <text x="700" y="293" text-anchor="middle" class="code">RFB 003.889\n</text>
+
+  <!-- 2: echo version -->
+  <text x="62" y="368" class="step">02</text>
+  <line x1="282" y1="374" x2="1118" y2="374" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="525" y="335" width="350" height="62" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="700" y="361" text-anchor="middle" class="message">Version acceptée</text>
+  <text x="700" y="384" text-anchor="middle" class="detail">Le client renvoie la même bannière</text>
+
+  <!-- 3: auth types -->
+  <text x="62" y="461" class="step">03</text>
+  <line x1="1118" y1="468" x2="282" y2="468" stroke="#475569" stroke-width="3" marker-end="url(#arrowSlate)"/>
+  <rect x="488" y="424" width="424" height="72" rx="12" fill="#fff" stroke="#cbd5e1"/>
+  <text x="700" y="451" text-anchor="middle" class="message">Types de sécurité proposés</text>
+  <text x="700" y="479" text-anchor="middle" class="code">[30, 33, 36, 35]</text>
+  <rect x="916" y="438" width="118" height="30" rx="15" fill="#dbeafe"/>
+  <text x="975" y="458" text-anchor="middle" class="badge" fill="#1d4ed8">36 = SRP</text>
+
+  <!-- 4: invalid identity -->
+  <text x="62" y="569" class="step">04</text>
+  <line x1="282" y1="576" x2="1118" y2="576" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="425" y="526" width="550" height="82" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="700" y="553" text-anchor="middle" class="message">Sélection SRP + identité inexistante</text>
+  <text x="700" y="583" text-anchor="middle" class="code">0x24 || srp_identity("six-seven")</text>
+
+  <!-- internal -20 -->
+  <rect x="929" y="624" width="410" height="88" rx="15" fill="#fff1f2" stroke="#fb7185" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1134" y="654" text-anchor="middle" class="card-title" fill="#be123c">Échec interne de l’identité</text>
+  <text x="1134" y="680" text-anchor="middle" class="code" fill="#be123c">SRPServerMechanismStep → -20</text>
+  <text x="1134" y="701" text-anchor="middle" class="card-text" fill="#9f1239">La connexion reste néanmoins ouverte</text>
+
+  <!-- 5: dummy challenge -->
+  <text x="62" y="755" class="step">05</text>
+  <line x1="1118" y1="762" x2="282" y2="762" stroke="#d97706" stroke-width="3" marker-end="url(#arrowOrange)"/>
+  <rect x="468" y="722" width="464" height="68" rx="12" fill="#fffbeb" stroke="#fbbf24"/>
+  <text x="700" y="749" text-anchor="middle" class="message">Premier challenge SRP</text>
+  <text x="700" y="775" text-anchor="middle" class="detail">Réponse envoyée malgré l’identité inconnue</text>
+
+  <!-- 6: valid identity -->
+  <text x="62" y="859" class="step">06</text>
+  <line x1="282" y1="866" x2="1118" y2="866" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <rect x="420" y="816" width="560" height="84" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="700" y="843" text-anchor="middle" class="message">Nouvelle identité, compte réel et autorisé</text>
+  <text x="700" y="873" text-anchor="middle" class="code">srp_identity("mathieu")</text>
+  <text x="700" y="893" text-anchor="middle" class="detail">Sans 0x24 : la connexion est déjà dans l’état SRP</text>
+
+  <!-- internal SRP incomplete -->
+  <rect x="902" y="922" width="437" height="105" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1120" y="953" text-anchor="middle" class="card-title" fill="#b45309">SRP n’est pas terminé</text>
+  <text x="1120" y="981" text-anchor="middle" class="code" fill="#b45309">SRPServerMechanismStep → 1</text>
+  <text x="1120" y="1007" text-anchor="middle" class="card-text" fill="#92400e">Challenge produit, preuve encore attendue</text>
+
+  <!-- 7: second challenge -->
+  <text x="62" y="1071" class="step">07</text>
+  <line x1="1118" y1="1078" x2="282" y2="1078" stroke="#d97706" stroke-width="3" marker-end="url(#arrowOrange)"/>
+  <rect x="472" y="1038" width="456" height="68" rx="12" fill="#fffbeb" stroke="#fbbf24"/>
+  <text x="700" y="1065" text-anchor="middle" class="message">Second challenge SRP</text>
+  <text x="700" y="1091" text-anchor="middle" class="detail">Aucune preuve du mot de passe n’est envoyée</text>
+
+  <!-- vulnerable decision -->
+  <rect x="905" y="1136" width="434" height="142" rx="17" fill="#fff1f2" stroke="#e11d48" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1038" y="1152" width="168" height="28" rx="14" fill="#e11d48"/>
+  <text x="1122" y="1171" text-anchor="middle" class="badge" fill="#fff">CONFUSION D’ÉTAT</text>
+  <text x="1122" y="1205" text-anchor="middle" class="card-title" fill="#9f1239">SendSRPChallenge → 0</text>
+  <text x="1122" y="1232" text-anchor="middle" class="card-text" fill="#9f1239">« challenge envoyé » est interprété</text>
+  <text x="1122" y="1254" text-anchor="middle" class="card-text" fill="#9f1239">comme « authentification terminée »</text>
+
+  <!-- 8: security result -->
+  <text x="62" y="1342" class="step">08</text>
+  <line x1="1118" y1="1350" x2="282" y2="1350" stroke="#16a34a" stroke-width="5" marker-end="url(#arrowGreen)"/>
+  <rect x="449" y="1302" width="502" height="96" rx="16" fill="#ecfdf5" stroke="#22c55e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="700" y="1334" text-anchor="middle" class="message" fill="#166534">SecurityResult = 0</text>
+  <text x="700" y="1363" text-anchor="middle" class="code" fill="#166534">00 00 00 00</text>
+  <text x="700" y="1385" text-anchor="middle" class="detail" fill="#166534">Le serveur considère la session comme authentifiée</text>
+
+  <!-- Footer summary -->
+  <rect x="100" y="1440" width="1200" height="54" rx="14" fill="#0f172a"/>
+  <text x="700" y="1474" text-anchor="middle" class="message" fill="#fff">La preuve SRP n’a jamais été fournie, mais la négociation RFB est acceptée.</text>
+</svg>
