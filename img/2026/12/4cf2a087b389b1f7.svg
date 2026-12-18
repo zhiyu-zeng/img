@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img"
+     style="max-width:100%;height:auto" aria-labelledby="t d">
+  <title id="t">Reflective load of XWorm into a suspended MSBuild.exe, in three moments</title>
+  <desc id="d">Three panels of the same remote MSBuild.exe process. Panel one: the process
+  exists and memory is allocated but nothing is written. Panel two: the PE image is present in
+  that memory. Panel three: identical image, thread resumed. A single bar spans panels one and
+  two showing the thread is suspended for both.</desc>
+
+  <style>
+    :root, svg {
+      --ink:#ECE7DD; --muted:#a39c90; --line:#a39c90;
+      --box:#1b1916; --accent:#ff5b22; --bad:#ff5b22;
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+           font-size: 13px; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace; }
+    .box  { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+    .lbl  { fill: var(--muted); font-size: 11px; }
+    .hdr  { fill: var(--ink); font-size: 12px; }
+    .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+    .strip{ fill: var(--line); fill-opacity: .18; stroke: none; }
+    .empty{ fill: none; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .band { fill: var(--bad); fill-opacity: .18; stroke: var(--bad); stroke-width: 1; }
+    .badtx{ fill: var(--bad); font-size: 11px; }
+    .acc  { fill: var(--accent); }
+    .accbox { fill: var(--accent); fill-opacity: .10; stroke: var(--accent); stroke-width: 1.5; }
+  </style>
+
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--line)"/>
+    </marker>
+  </defs>
+
+  <!-- ============ panel headers ============ -->
+  <text x="115" y="22" class="hdr" text-anchor="middle">1 · process created</text>
+  <text x="360" y="22" class="hdr" text-anchor="middle">2 · image written</text>
+  <text x="605" y="22" class="hdr" text-anchor="middle">3 · thread resumed</text>
+
+  <!-- ============ panel 1 ============ -->
+  <rect x="20" y="36" width="190" height="276" rx="4" class="box"/>
+  <rect x="21" y="37" width="188" height="25" class="strip"/>
+  <line x1="20" y1="62" x2="210" y2="62" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="115" y="54" class="mono" text-anchor="middle" font-size="12.5">MSBuild.exe</text>
+  <text x="32" y="80" class="mono lbl">CreateProcess</text>
+  <rect x="32" y="90" width="166" height="142" rx="3" class="empty"/>
+  <text x="115" y="152" class="lbl" text-anchor="middle">empty</text>
+  <text x="115" y="170" class="lbl" text-anchor="middle">nothing written yet</text>
+  <text x="32" y="252" class="lbl">memory allocated remotely</text>
+  <text x="32" y="268" class="lbl">offsets calculated</text>
+
+  <!-- ============ panel 2 ============ -->
+  <rect x="265" y="36" width="190" height="276" rx="4" class="box"/>
+  <rect x="266" y="37" width="188" height="25" class="strip"/>
+  <line x1="265" y1="62" x2="455" y2="62" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="360" y="54" class="mono" text-anchor="middle" font-size="12.5">MSBuild.exe</text>
+  <text x="277" y="80" class="mono lbl">WriteProcessMemory</text>
+  <rect x="277" y="90" width="166" height="142" rx="3" class="empty"/>
+  <rect x="285" y="98"  width="150" height="16" class="band"/>
+  <text x="360" y="110" class="badtx" text-anchor="middle">PE header</text>
+  <rect x="285" y="120" width="150" height="22" class="band"/>
+  <text x="360" y="135" class="badtx" text-anchor="middle">section</text>
+  <rect x="285" y="148" width="150" height="22" class="band"/>
+  <text x="360" y="163" class="badtx" text-anchor="middle">section</text>
+  <rect x="285" y="176" width="150" height="22" class="band"/>
+  <text x="360" y="191" class="badtx" text-anchor="middle">section</text>
+  <text x="360" y="222" class="lbl" text-anchor="middle">written section by section</text>
+  <text x="277" y="252" class="lbl">base relocations applied</text>
+  <text x="277" y="268" class="lbl">PE header patched</text>
+  <text x="277" y="284" class="lbl">imports resolved</text>
+  <text x="277" y="302" class="lbl" font-style="italic">order within this step unconfirmed</text>
+
+  <!-- ============ panel 3 ============ -->
+  <rect x="510" y="36" width="190" height="276" rx="4" class="box"/>
+  <rect x="511" y="37" width="188" height="25" class="strip"/>
+  <line x1="510" y1="62" x2="700" y2="62" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="605" y="54" class="mono" text-anchor="middle" font-size="12.5">MSBuild.exe</text>
+  <text x="522" y="80" class="lbl">the thread is resumed</text>
+  <rect x="522" y="90" width="166" height="142" rx="3" class="empty"/>
+  <rect x="530" y="98"  width="150" height="16" class="band"/>
+  <text x="605" y="110" class="badtx" text-anchor="middle">PE header</text>
+  <rect x="530" y="120" width="150" height="22" class="band"/>
+  <text x="605" y="135" class="badtx" text-anchor="middle">section</text>
+  <rect x="530" y="148" width="150" height="22" class="band"/>
+  <text x="605" y="163" class="badtx" text-anchor="middle">section</text>
+  <rect x="530" y="176" width="150" height="22" class="band"/>
+  <text x="605" y="191" class="badtx" text-anchor="middle">section</text>
+  <path d="M 532 216 L 541 221.5 L 532 227 Z" class="acc"/>
+  <text x="548" y="225" class="acc" font-size="11">entry point reached</text>
+  <text x="522" y="252" class="lbl">image unchanged from panel 2</text>
+  <text x="522" y="268" class="lbl">XWorm now executing</text>
+
+  <!-- ============ transitions ============ -->
+  <line x1="216" y1="174" x2="259" y2="174" class="edge" marker-end="url(#arw)"/>
+  <text x="237" y="167" class="lbl" text-anchor="middle">write</text>
+  <line x1="461" y1="174" x2="504" y2="174" class="edge" marker-end="url(#arw)"/>
+  <text x="482" y="167" class="lbl" text-anchor="middle">resume</text>
+
+  <!-- ============ thread-state bars (the point of the figure) ============ -->
+  <rect x="20" y="326" width="435" height="38" rx="4" class="accbox" stroke-dasharray="6 4"/>
+  <text x="237" y="343" class="acc" font-size="12.5" text-anchor="middle">thread state: SUSPENDED</text>
+  <text x="237" y="358" class="acc" font-size="11" text-anchor="middle">every write lands in a process that is not running yet</text>
+
+  <rect x="510" y="326" width="190" height="38" rx="4" class="accbox"/>
+  <text x="605" y="343" class="acc" font-size="12.5" text-anchor="middle">RUNNING</text>
+  <text x="605" y="358" class="acc" font-size="11" text-anchor="middle">XWorm executes</text>
+
+  <line x1="20" y1="386" x2="700" y2="386" stroke="var(--line)" stroke-width="1" stroke-opacity=".5"/>
+  <text x="20" y="403" class="lbl">loader functions (names transcribed by ear, unverified)</text>
+
+  <!-- FUNCTION NAMES — the only place these appear. Correct them here and nowhere else. -->
+  <text x="115" y="425" class="mono lbl" text-anchor="middle">_spawn</text>
+  <text x="360" y="418" class="mono lbl" text-anchor="middle">_prep · _reloc</text>
+  <text x="360" y="433" class="mono lbl" text-anchor="middle">_patchpe · _resolveimports</text>
+  <text x="605" y="425" class="mono lbl" text-anchor="middle">_launch</text>
+</svg>
