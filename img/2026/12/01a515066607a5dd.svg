@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 466" width="1600" height="466"
+     style="color:#f8f8f2" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img"
+     aria-label="One serial-boot record on the camera RX line at a single scale: 4 kHz dial-tone carrier, the 2 kHz preamble with its middle truncated at a break, a 16-byte MEM_WRITE command decoded PulseView-style writing ASCII HI to 0xC001C0DE, then the 4 kHz dial-tone, with a zoomed-in detail below of the first byte 0x0C showing each bit: start(0), eight data bits LSB-first, odd parity, stop(1).">
+    <rect x="0" y="0" width="1600" height="466" fill="#272822"/>
+    <text x="178" y="42" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">4 kHz dial-tone</text>
+    <text x="460" y="42" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">2 kHz preamble (30 cycles)</text>
+    <text x="986" y="42" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">write command</text>
+    <text x="1434" y="42" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">dial-tone</text>
+    <line x1="286" y1="56" x2="286" y2="244" stroke="currentColor" stroke-width="1" opacity="0.22" stroke-dasharray="4 4"/>
+    <line x1="634" y1="56" x2="634" y2="244" stroke="currentColor" stroke-width="1" opacity="0.22" stroke-dasharray="4 4"/>
+    <line x1="1338" y1="56" x2="1338" y2="244" stroke="currentColor" stroke-width="1" opacity="0.22" stroke-dasharray="4 4"/>
+    <line x1="70" y1="90" x2="430" y2="90" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <line x1="490" y1="90" x2="1530" y2="90" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <line x1="70" y1="140" x2="430" y2="140" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <line x1="490" y1="140" x2="1530" y2="140" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <text x="60" y="94" font-size="11" text-anchor="end" fill="currentColor" opacity="0.6">1</text>
+    <text x="60" y="144" font-size="11" text-anchor="end" fill="currentColor" opacity="0.6">0</text>
+    <path d="M450,76 l12,-14 M462,76 l12,-14" stroke="currentColor" stroke-width="1.6" fill="none" opacity="0.6"/>
+    <path d="M450,250 l12,-14 M462,250 l12,-14" stroke="currentColor" stroke-width="1.6" fill="none" opacity="0.6"/>
+    <line x1="634" y1="82" x2="634" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="678" y1="82" x2="678" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="722" y1="82" x2="722" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="766" y1="82" x2="766" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="810" y1="82" x2="810" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="854" y1="82" x2="854" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="898" y1="82" x2="898" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="942" y1="82" x2="942" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="986" y1="82" x2="986" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1030" y1="82" x2="1030" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1074" y1="82" x2="1074" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1118" y1="82" x2="1118" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1162" y1="82" x2="1162" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1206" y1="82" x2="1206" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1250" y1="82" x2="1250" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1294" y1="82" x2="1294" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <line x1="1338" y1="82" x2="1338" y2="244" stroke="currentColor" stroke-width="1" opacity="0.12"/>
+    <rect x="634" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="634" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="656" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">0C</text>
+    <rect x="678" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="700" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">00</text>
+    <rect x="722" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="722" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="744" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">00</text>
+    <rect x="766" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="788" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">00</text>
+    <rect x="810" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="810" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="832" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">01</text>
+    <rect x="854" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="876" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">00</text>
+    <rect x="898" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="898" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="920" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">DE</text>
+    <rect x="942" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="964" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">C0</text>
+    <rect x="986" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="986" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1008" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">01</text>
+    <rect x="1030" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1052" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">C0</text>
+    <rect x="1074" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="1074" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1096" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">48</text>
+    <rect x="1118" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1140" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">49</text>
+    <rect x="1162" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="1162" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1184" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">E8</text>
+    <rect x="1206" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1228" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">D3</text>
+    <rect x="1250" y="166" width="44" height="30" fill="currentColor" opacity="0.05"/>
+    <rect x="1250" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1272" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">E7</text>
+    <rect x="1294" y="166" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <text x="1316" y="186" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" font-family="ui-monospace,Menlo,Consolas,monospace">6D</text>
+    <rect x="634" y="206" width="176" height="36" rx="3" fill="#0ea5e9" opacity="0.16"/>
+    <rect x="634" y="206" width="176" height="36" rx="3" fill="none" stroke="#0ea5e9" stroke-width="1.3"/>
+    <text x="722" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#0ea5e9">LEN</text>
+    <text x="722" y="237" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">12 bytes</text>
+    <rect x="810" y="206" width="88" height="36" rx="3" fill="#8b5cf6" opacity="0.16"/>
+    <rect x="810" y="206" width="88" height="36" rx="3" fill="none" stroke="#8b5cf6" stroke-width="1.3"/>
+    <text x="854" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#8b5cf6">CMD</text>
+    <text x="854" y="237" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">0x0001</text>
+    <rect x="898" y="206" width="176" height="36" rx="3" fill="#f59e0b" opacity="0.16"/>
+    <rect x="898" y="206" width="176" height="36" rx="3" fill="none" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="986" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#f59e0b">ADDR</text>
+    <text x="986" y="237" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">0xC001C0DE</text>
+    <rect x="1074" y="206" width="88" height="36" rx="3" fill="#ef4444" opacity="0.16"/>
+    <rect x="1074" y="206" width="88" height="36" rx="3" fill="none" stroke="#ef4444" stroke-width="1.3"/>
+    <text x="1118" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#ef4444">DATA</text>
+    <text x="1118" y="237" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">"HI"</text>
+    <rect x="1162" y="206" width="176" height="36" rx="3" fill="#10b981" opacity="0.16"/>
+    <rect x="1162" y="206" width="176" height="36" rx="3" fill="none" stroke="#10b981" stroke-width="1.3"/>
+    <text x="1250" y="223" font-size="13" font-weight="700" text-anchor="middle" fill="#10b981">CRC32</text>
+    <text x="1250" y="237" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.8">0x6DE7D3E8</text>
+    <line x1="70" y1="260" x2="430" y2="260" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+    <line x1="490" y1="260" x2="1530" y2="260" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+    <line x1="70" y1="260" x2="70" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="70" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">0</text>
+    <line x1="262" y1="260" x2="262" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="262" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">1</text>
+    <line x1="610" y1="260" x2="610" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="610" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">16</text>
+    <line x1="802" y1="260" x2="802" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="802" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">17</text>
+    <line x1="994" y1="260" x2="994" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="994" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">18</text>
+    <line x1="1186" y1="260" x2="1186" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="1186" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">19</text>
+    <line x1="1378" y1="260" x2="1378" y2="265" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+    <text x="1378" y="278" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.7">20</text>
+    <text x="1536" y="278" font-size="11" fill="currentColor" opacity="0.7">ms</text>
+    <rect x="381" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="431" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="481" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="531" y="378" width="50" height="50" fill="currentColor" opacity="0.17"/>
+    <rect x="581" y="378" width="50" height="50" fill="currentColor" opacity="0.17"/>
+    <rect x="631" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="681" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="731" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="781" y="378" width="50" height="50" fill="currentColor" opacity="0.05"/>
+    <rect x="831" y="378" width="50" height="50" fill="currentColor" opacity="0.17"/>
+    <rect x="881" y="378" width="50" height="50" fill="currentColor" opacity="0.17"/>
+    <path d="M634,260 C634,331 381,273 381,344" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45" stroke-dasharray="2 3"/>
+    <path d="M678,260 C678,331 931,273 931,344" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45" stroke-dasharray="2 3"/>
+    <line x1="381" y1="378" x2="931" y2="378" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <text x="371" y="382" font-size="11" text-anchor="end" fill="currentColor" opacity="0.6">1</text>
+    <line x1="381" y1="428" x2="931" y2="428" stroke="currentColor" stroke-width="1" opacity="0.12" stroke-dasharray="2 4"/>
+    <text x="371" y="432" font-size="11" text-anchor="end" fill="currentColor" opacity="0.6">0</text>
+    <line x1="381" y1="344" x2="381" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="431" y1="344" x2="431" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="481" y1="344" x2="481" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="531" y1="344" x2="531" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="581" y1="344" x2="581" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="631" y1="344" x2="631" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="681" y1="344" x2="681" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="731" y1="344" x2="731" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="781" y1="344" x2="781" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="831" y1="344" x2="831" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="881" y1="344" x2="881" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <line x1="931" y1="344" x2="931" y2="444" stroke="currentColor" stroke-width="1" opacity="0.15" stroke-dasharray="2 3"/>
+    <text x="406" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#dc2626">START</text>
+    <text x="406" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#dc2626">0</text>
+    <text x="456" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d0</text>
+    <text x="456" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="506" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d1</text>
+    <text x="506" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="556" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d2</text>
+    <text x="556" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">1</text>
+    <text x="606" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d3</text>
+    <text x="606" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">1</text>
+    <text x="656" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d4</text>
+    <text x="656" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="706" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d5</text>
+    <text x="706" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="756" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d6</text>
+    <text x="756" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="806" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">d7</text>
+    <text x="806" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ffffff">0</text>
+    <text x="856" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ae81ff">PAR</text>
+    <text x="856" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#ae81ff">1</text>
+    <text x="906" y="360" font-size="9.5" font-weight="700" text-anchor="middle" fill="#16a34a">STOP</text>
+    <text x="906" y="408" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" fill="#16a34a">1</text>
+    <polyline fill="none" stroke="#f92672" stroke-width="2.4" stroke-linejoin="round" points="381,428 431,428 481,428 531,428 531,378 581,378 631,378 631,428 681,428 731,428 781,428 831,428 831,378 881,378 931,378"/>
+    <polyline fill="none" stroke="#f92672" stroke-width="1.8" stroke-linejoin="round" points="70,90 94,90 94,140 118,140 118,90 142,90 142,140 166,140 166,90 190,90 190,140 214,140 214,90 238,90 238,140 262,140 262,90 286,90 286,140 334,140 334,90 382,90 382,140 430,140"/>
+    <polyline fill="none" stroke="#f92672" stroke-width="1.8" stroke-linejoin="round" points="490,90 538,90 538,140 586,140 586,90 634,90 634,140 638,140 642,140 646,140 646,90 650,90 654,90 654,140 658,140 662,140 666,140 670,140 670,90 674,90 678,90 678,140 682,140 686,140 690,140 694,140 698,140 702,140 706,140 710,140 714,140 714,90 718,90 722,90 722,140 726,140 730,140 734,140 738,140 742,140 746,140 750,140 754,140 758,140 758,90 762,90 766,90 766,140 770,140 774,140 778,140 782,140 786,140 790,140 794,140 798,140 802,140 802,90 806,90 810,90 810,140 814,140 814,90 818,90 818,140 822,140 826,140 830,140 834,140 838,140 842,140 846,140 850,140 850,90 854,90 854,140 858,140 862,140 866,140 870,140 874,140 878,140 882,140 886,140 890,140 890,90 894,90 898,90 898,140 902,140 906,140 906,90 910,90 914,90 918,90 922,90 922,140 926,140 926,90 930,90 934,90 938,90 942,90 942,140 946,140 950,140 954,140 958,140 962,140 966,140 970,140 970,90 974,90 978,90 982,90 986,90 986,140 990,140 990,90 994,90 994,140 998,140 1002,140 1006,140 1010,140 1014,140 1018,140 1022,140 1026,140 1026,90 1030,90 1030,140 1034,140 1038,140 1042,140 1046,140 1050,140 1054,140 1058,140 1058,90 1062,90 1066,90 1070,90 1074,90 1074,140 1078,140 1082,140 1086,140 1090,140 1090,90 1094,90 1094,140 1098,140 1102,140 1102,90 1106,90 1106,140 1110,140 1110,90 1114,90 1118,90 1118,140 1122,140 1122,90 1126,90 1126,140 1130,140 1134,140 1134,90 1138,90 1138,140 1142,140 1146,140 1146,90 1150,90 1150,140 1154,140 1158,140 1158,90 1162,90 1162,140 1166,140 1170,140 1174,140 1178,140 1178,90 1182,90 1182,140 1186,140 1186,90 1190,90 1194,90 1198,90 1202,90 1206,90 1206,140 1210,140 1210,90 1214,90 1218,90 1218,140 1222,140 1226,140 1226,90 1230,90 1230,140 1234,140 1234,90 1238,90 1242,90 1242,140 1246,140 1246,90 1250,90 1250,140 1254,140 1254,90 1258,90 1262,90 1266,90 1266,140 1270,140 1274,140 1274,90 1278,90 1282,90 1286,90 1290,90 1294,90 1294,140 1298,140 1298,90 1302,90 1302,140 1306,140 1306,90 1310,90 1314,90 1314,140 1318,140 1318,90 1322,90 1326,90 1326,140 1330,140 1334,140 1334,90 1338,90 1362,90 1362,140 1386,140 1386,90 1410,90 1410,140 1434,140 1434,90 1458,90 1458,140 1482,140 1482,90 1506,90 1506,140 1530,140"/>
+</svg>
