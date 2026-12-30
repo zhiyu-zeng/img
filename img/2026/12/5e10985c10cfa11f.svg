@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 590" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#97B36E"/></marker>
+</defs>
+<rect width="880" height="590" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">poisoning the freelist</text>
+<text x="40" y="80" font-size="14" text-anchor="start" fill="#6E675C">1. the book is freed</text>
+<text x="40" y="129" font-size="14" text-anchor="start" fill="#2B2823">head</text>
+<polyline points="82,124 157,124" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="94" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="255.0" y="119" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap</text>
+<text x="255.0" y="140" font-size="13" text-anchor="middle" fill="#6E675C">next: heap+0x400</text>
+<polyline points="350,124 647,124" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="650" y="94" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="745.0" y="119" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap+0x400</text>
+<text x="745.0" y="140" font-size="13" text-anchor="middle" fill="#6E675C">real free slot</text>
+<text x="40" y="204" font-size="14" text-anchor="start" fill="#6E675C">2. the blocked ADD_DESC overwrites next</text>
+<text x="40" y="253" font-size="14" text-anchor="start" fill="#2B2823">head</text>
+<polyline points="82,248 157,248" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="160" y="218" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="255.0" y="243" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap</text>
+<text x="255.0" y="264" font-size="13" text-anchor="middle" fill="#D07E74">next: heap-0x20</text>
+<polyline points="350,248 402,248" fill="none" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+<rect x="405" y="218" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="500.0" y="243" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap-0x20</text>
+<text x="500.0" y="264" font-size="13" text-anchor="middle" fill="#D07E74">fake slot</text>
+<rect x="650" y="218" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#9E9B93" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="745.0" y="243" font-size="14" text-anchor="middle" font-weight="bold" fill="#9E9B93">heap+0x400</text>
+<text x="745.0" y="264" font-size="13" text-anchor="middle" fill="#9E9B93">skipped</text>
+<text x="40" y="328" font-size="14" text-anchor="start" fill="#6E675C">3. add_book(0), then set_description(0) restores next</text>
+<text x="40" y="377" font-size="14" text-anchor="start" fill="#2B2823">head</text>
+<rect x="160" y="342" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="3"/>
+<text x="255.0" y="367" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">b0 = heap</text>
+<text x="255.0" y="388" font-size="13" text-anchor="middle" fill="#5FA0A4">allocated</text>
+<rect x="405" y="342" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="500.0" y="367" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap-0x20</text>
+<text x="500.0" y="388" font-size="13" text-anchor="middle" fill="#5E7A38">next: heap+0x400</text>
+<polyline points="595,372 647,372" fill="none" stroke="#97B36E" stroke-width="3" marker-end="url(#green)"/>
+<rect x="650" y="342" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="745.0" y="367" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap+0x400</text>
+<text x="745.0" y="388" font-size="13" text-anchor="middle" fill="#6E675C">real free slot</text>
+<polyline points="56,384 56,422 500.0,422 500.0,405" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="40" y="468" font-size="14" text-anchor="start" fill="#6E675C">4. add_book(1) gets the fake slot</text>
+<text x="40" y="517" font-size="14" text-anchor="start" fill="#2B2823">head</text>
+<rect x="160" y="482" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="3"/>
+<text x="255.0" y="507" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">b0 = heap</text>
+<text x="255.0" y="528" font-size="13" text-anchor="middle" fill="#5FA0A4">allocated</text>
+<rect x="405" y="482" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="3"/>
+<text x="500.0" y="507" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">b1 = heap-0x20</text>
+<text x="500.0" y="528" font-size="13" text-anchor="middle" fill="#D07E74">allocated</text>
+<rect x="650" y="482" width="190" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="745.0" y="507" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap+0x400</text>
+<text x="745.0" y="528" font-size="13" text-anchor="middle" fill="#6E675C">real free slot</text>
+<polyline points="56,524 56,562 745.0,562 745.0,545" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

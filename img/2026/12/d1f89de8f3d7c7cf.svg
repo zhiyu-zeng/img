@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 562" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#97B36E"/></marker>
+</defs>
+<rect width="880" height="562" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">where should b1.next = X point?</text>
+<rect x="40" y="58" width="14" height="14" fill="#97B36E" fill-opacity="0.45" stroke="#97B36E" stroke-width="1.5"/>
+<text x="62" y="70" font-size="13" text-anchor="start" fill="#2B2823">description of the fake book: we write it</text>
+<rect x="40" y="80" width="14" height="14" fill="#D0B378" fill-opacity="0.55" stroke="#D0B378" stroke-width="1.5"/>
+<text x="62" y="92" font-size="13" text-anchor="start" fill="#2B2823">its index: we must know it</text>
+<text x="56" y="158" font-size="13" text-anchor="start" font-weight="bold" fill="#2B2823">modprobe_path (mp)</text>
+<rect x="360" y="130" width="130" height="48" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="425.0" y="159" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">"/sbin/mo"</text>
+<text x="360" y="122" font-size="12" text-anchor="middle" fill="#6E675C">mp</text>
+<rect x="490" y="130" width="130" height="48" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="555.0" y="159" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">"dprobe\0\0"</text>
+<text x="490" y="122" font-size="12" text-anchor="middle" fill="#6E675C">mp+8</text>
+<rect x="620" y="130" width="130" height="48" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="685.0" y="159" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">0</text>
+<text x="620" y="122" font-size="12" text-anchor="middle" fill="#6E675C">mp+0x10</text>
+<rect x="40" y="200" width="800" height="104" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="1"/>
+<text x="56" y="242" font-size="13" text-anchor="start" fill="#2B2823">X = mp - 0x300</text>
+<rect x="240" y="214" width="120" height="44" fill="#97B36E" fill-opacity="0.25" stroke="none" stroke-width="0"/>
+<polyline points="240,214 360,214" stroke="#97B36E" stroke-width="2"/><polyline points="240,258 360,258" stroke="#97B36E" stroke-width="2"/>
+<rect x="360" y="214" width="130" height="44" fill="#D0B378" fill-opacity="0.55" stroke="#D0B378" stroke-width="2"/>
+<text x="425.0" y="241" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">"/sbin/mo"</text>
+<path d="M243,274 l12,12 m0,-12 l-12,12" fill="none" stroke="#D07E74" stroke-width="3"/>
+<text x="266" y="285" font-size="14" text-anchor="start" font-weight="bold" fill="#B5594E">the write stops before the path</text>
+<rect x="40" y="318" width="800" height="104" fill="#97B36E" fill-opacity="0.12" stroke="#97B36E" stroke-width="3"/>
+<text x="56" y="360" font-size="13" text-anchor="start" font-weight="bold" fill="#2B2823">X = mp + 8 - 0x300</text>
+<rect x="240" y="332" width="120" height="44" fill="#97B36E" fill-opacity="0.25" stroke="none" stroke-width="0"/>
+<rect x="360" y="332" width="130" height="44" fill="#97B36E" fill-opacity="0.6" stroke="none" stroke-width="0"/>
+<text x="425.0" y="359" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">8 bytes</text>
+<polyline points="240,332 490,332" stroke="#97B36E" stroke-width="2"/><polyline points="240,376 490,376" stroke="#97B36E" stroke-width="2"/>
+<rect x="490" y="332" width="130" height="44" fill="#D0B378" fill-opacity="0.55" stroke="#D0B378" stroke-width="2"/>
+<text x="555.0" y="359" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">"dprobe\0\0"</text>
+<path d="M242,398 l5,6 l10,-13" fill="none" stroke="#97B36E" stroke-width="3"/>
+<text x="266" y="403" font-size="14" text-anchor="start" font-weight="bold" fill="#5E7A38">room for "/tmp/x", and a unique index</text>
+<rect x="40" y="436" width="800" height="104" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="1"/>
+<text x="56" y="478" font-size="13" text-anchor="start" fill="#2B2823">X = mp+0x10 - 0x300</text>
+<rect x="240" y="450" width="120" height="44" fill="#97B36E" fill-opacity="0.25" stroke="none" stroke-width="0"/>
+<rect x="360" y="450" width="260" height="44" fill="#97B36E" fill-opacity="0.6" stroke="none" stroke-width="0"/>
+<text x="490.0" y="477" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">16 bytes writable</text>
+<polyline points="240,450 620,450" stroke="#97B36E" stroke-width="2"/><polyline points="240,494 620,494" stroke="#97B36E" stroke-width="2"/>
+<rect x="620" y="450" width="130" height="44" fill="#D0B378" fill-opacity="0.55" stroke="#D0B378" stroke-width="2"/>
+<text x="685.0" y="477" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">0</text>
+<path d="M243,510 l12,12 m0,-12 l-12,12" fill="none" stroke="#D07E74" stroke-width="3"/>
+<text x="266" y="521" font-size="14" text-anchor="start" font-weight="bold" fill="#B5594E">b0 already has index 0</text>
+<line x1="360" y1="180" x2="360" y2="198" stroke="#B3AB9B" stroke-dasharray="2 4"/>
+<line x1="490" y1="180" x2="490" y2="198" stroke="#B3AB9B" stroke-dasharray="2 4"/>
+<line x1="620" y1="180" x2="620" y2="198" stroke="#B3AB9B" stroke-dasharray="2 4"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 326" font-family="monospace">
+  <defs>
+    <marker id="gray" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,8 L11,4 z" fill="#B3AB9B"/>
+    </marker>
+    <marker id="red" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,8 L11,4 z" fill="#D07E74"/>
+    </marker>
+  </defs>
+  <rect width="880" height="326" fill="#F4F1E8"/>
+  <text x="40" y="42" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">writing b0 rewrites the fields of b1</text>
+  <polyline points="164,90 164,82 590,82 590,90" fill="none" stroke="#5FA0A4" stroke-width="2"/>
+<text x="420" y="73" font-size="13" text-anchor="middle" fill="#5FA0A4">written by set_description(0)</text>
+<text x="164" y="175" font-size="13" text-anchor="middle" fill="#6E675C">heap</text>
+<text x="100" y="307" font-size="13" text-anchor="middle" fill="#6E675C">heap-0x20</text>
+<text x="40" y="131" font-size="16" text-anchor="start" font-weight="bold" fill="#5FA0A4">b0</text>
+  <text x="40" y="261" font-size="16" text-anchor="start" font-weight="bold" fill="#D07E74">b1</text>
+  <rect x="164" y="96" width="426" height="60" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="100" y="226" width="210" height="60" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <rect x="590" y="96" width="70" height="60" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="625" y="131" font-size="13" text-anchor="middle" fill="#2B2823">index</text>
+  <rect x="310" y="226" width="70" height="60" fill="#FBF9F3" stroke="#D07E74" stroke-width="3"/>
+  <text x="345" y="261" font-size="13" text-anchor="middle" fill="#2B2823">index</text>
+  <rect x="660" y="96" width="70" height="60" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="695" y="131" font-size="13" text-anchor="middle" fill="#2B2823">next</text>
+  <rect x="380" y="226" width="70" height="60" fill="#FBF9F3" stroke="#D07E74" stroke-width="3"/>
+  <text x="415" y="261" font-size="13" text-anchor="middle" fill="#2B2823">next</text>
+  <rect x="730" y="96" width="70" height="60" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="765" y="131" font-size="13" text-anchor="middle" fill="#2B2823">prev</text>
+  <rect x="450" y="226" width="70" height="60" fill="#FBF9F3" stroke="#D07E74" stroke-width="3"/>
+  <text x="485" y="261" font-size="13" text-anchor="middle" fill="#2B2823">prev</text>
+  <rect x="310" y="97" width="210" height="189" fill="#D07E74" fill-opacity="0.2"/>
+  <polyline points="310,156 310,226" fill="none" stroke="#D07E74" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polyline points="520,156 520,226" fill="none" stroke="#D07E74" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="415" y="131" font-size="13" text-anchor="middle" fill="#2B2823">description</text>
+  <text x="168" y="261" font-size="13" text-anchor="middle" fill="#2B2823">description</text>
+  <polyline points="162,126 102,126" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#gray)"/>
+  <text x="132" y="114" font-size="13" text-anchor="middle" fill="#6E675C">0x20</text>
+  <polyline points="100,110 100,226" fill="none" stroke="#B3AB9B" stroke-width="1" stroke-dasharray="2 4"/>
+  <polygon points="256,89 268,89 256,163 244,163" fill="#F4F1E8"/>
+  <polyline points="256,89 244,163" fill="none" stroke="#6E675C" stroke-width="2"/>
+  <polyline points="268,89 256,163" fill="none" stroke="#6E675C" stroke-width="2"/>
+  <polygon points="256,219 268,219 256,293 244,293" fill="#F4F1E8"/>
+  <polyline points="256,219 244,293" fill="none" stroke="#6E675C" stroke-width="2"/>
+  <polyline points="268,219 256,293" fill="none" stroke="#6E675C" stroke-width="2"/>
+  <text x="300" y="195" font-size="13" text-anchor="end" fill="#6E675C">heap+0x2e0</text>
+  <polyline points="590,158 590,180" fill="none" stroke="#B3AB9B" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <text x="590" y="195" font-size="13" text-anchor="middle" fill="#6E675C">heap+0x300</text>
+</svg>

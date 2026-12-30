@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+    <marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5FA0A4"/>
+    </marker>
+    <marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/>
+    </marker>
+  </defs>
+  <rect width="880" height="450" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="16" font-weight="bold" fill="#2B2823">two locks, one book</text>
+  <text x="784" y="40" font-size="12" text-anchor="end" fill="#9E9B93">time</text>
+  <polyline points="794,36 840,36" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- thread A, whole ioctl under ioctl_lock -->
+  <rect x="40" y="64" width="800" height="108" fill="none" stroke="#5FA0A4" stroke-width="3"/>
+  <path d="M59,83 v-3 a4,4 0 0 1 8,0 v3" fill="none" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="56" y="83" width="14" height="10" fill="#5FA0A4"/>
+  <text x="80" y="92" font-size="14" font-weight="bold" fill="#5FA0A4">ioctl_lock</text>
+  <text x="824" y="92" font-size="14" text-anchor="end" fill="#6E675C">Thread A: GET_DESC or ADD_DESC</text>
+  <rect x="56" y="108" width="148" height="48" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="130" y="137" font-size="13" text-anchor="middle" fill="#2B2823">finds book</text>
+  <rect x="236" y="108" width="408" height="48" fill="none" stroke="#D0B378" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="440" y="137" font-size="14" font-weight="bold" text-anchor="middle" fill="#D0B378">blocked on page fault</text>
+  <rect x="676" y="108" width="148" height="48" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="750" y="137" font-size="13" text-anchor="middle" fill="#2B2823">still uses book</text>
+  <polyline points="204,132 233,132" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="644,132 673,132" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- thread B, other lock -->
+  <rect x="290" y="204" width="300" height="100" fill="none" stroke="#D07E74" stroke-width="3"/>
+  <path d="M309,223 v-3 a4,4 0 0 1 8,0 v3" fill="none" stroke="#D07E74" stroke-width="2"/>
+  <rect x="306" y="223" width="14" height="10" fill="#D07E74"/>
+  <text x="330" y="232" font-size="14" font-weight="bold" fill="#D07E74">remove_all_lock</text>
+  <text x="574" y="232" font-size="14" text-anchor="end" fill="#6E675C">Thread B</text>
+  <rect x="336" y="246" width="208" height="44" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="440" y="273" font-size="13" text-anchor="middle" fill="#D07E74">REMOVE_ALL frees book</text>
+
+  <!-- slot -->
+  <rect x="56" y="360" width="328" height="56" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="3"/>
+  <text x="220" y="393" font-size="14" text-anchor="middle" fill="#5FA0A4">book</text>
+  <rect x="400" y="360" width="424" height="56" fill="none" stroke="#9E9B93" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="612" y="393" font-size="14" text-anchor="middle" fill="#9E9B93">same slot, now free</text>
+  <polyline points="130,156 130,356" fill="none" stroke="#5FA0A4" stroke-width="3" marker-end="url(#teal)"/>
+  <polyline points="440,290 440,357" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <polyline points="750,156 750,357" fill="none" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+  <text x="738" y="268" font-size="13" text-anchor="end" fill="#D07E74">stale pointer</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+  </defs>
+  <rect width="880" height="350" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="14" font-weight="bold" fill="#2B2823">klibrary exploit chain</text>
+  <rect x="26" y="62" width="620" height="124" fill="#D07E74" fill-opacity="0.1"/>
+  <rect x="26" y="62" width="620" height="124" fill="none" stroke="#D07E74" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="40" y="83" font-size="13" font-weight="bold" fill="#D07E74">3 races</text>
+  <rect x="40" y="96" width="176" height="74" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="128" y="119" font-size="14" text-anchor="middle" fill="#2B2823">leak</text>
+
+  <text x="128" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">kbase</text>
+<text x="128" y="158" font-size="12" text-anchor="middle" fill="#6E675C">tty_struct +0x210</text>
+
+  <polyline points="216,133 248,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="248" y="96" width="176" height="74" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="336" y="119" font-size="14" text-anchor="middle" fill="#2B2823">leak</text>
+
+  <text x="336" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">heap</text>
+<text x="336" y="158" font-size="12" text-anchor="middle" fill="#6E675C">free slot +0x200</text>
+
+  <polyline points="424,133 456,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="456" y="96" width="176" height="74" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="544" y="119" font-size="14" text-anchor="middle" fill="#2B2823">poison</text>
+
+  <text x="544" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">freelist</text>
+<text x="544" y="158" font-size="12" text-anchor="middle" fill="#6E675C">next = heap-0x20</text>
+
+  <polyline points="632,133 664,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="664" y="96" width="176" height="74" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="752" y="119" font-size="14" text-anchor="middle" fill="#2B2823">overlap</text>
+
+  <text x="752" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">books</text>
+<text x="752" y="158" font-size="12" text-anchor="middle" fill="#6E675C">b0 and b1</text>
+
+  <rect x="40" y="246" width="176" height="74" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="128" y="269" font-size="14" text-anchor="middle" fill="#2B2823">forge</text>
+
+  <text x="128" y="287" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">b1.next</text>
+<text x="128" y="308" font-size="12" text-anchor="middle" fill="#6E675C">mp + 8 - 0x300</text>
+
+  <polyline points="216,283 248,283" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="248" y="246" width="176" height="74" fill="#FBF9F3" stroke="#D0B378" stroke-width="2"/>
+  <text x="336" y="269" font-size="14" text-anchor="middle" fill="#2B2823">overwrite</text>
+
+  <text x="336" y="287" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">modprobe_path</text>
+<text x="336" y="308" font-size="12" text-anchor="middle" fill="#6E675C">"/tmp/x"</text>
+
+  <polyline points="424,283 456,283" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="456" y="246" width="176" height="74" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="544" y="269" font-size="14" text-anchor="middle" fill="#2B2823">root</text>
+
+  <text x="544" y="287" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">script</text>
+<text x="544" y="308" font-size="12" text-anchor="middle" fill="#6E675C">kernel runs /tmp/x</text>
+
+  <polyline points="632,283 664,283" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="664" y="246" width="176" height="74" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <rect x="664" y="246" width="176" height="74" fill="#97B36E" fill-opacity="0.35"/>
+  <text x="752" y="288" font-size="14" font-weight="bold" text-anchor="middle" fill="#2B2823">flag</text>
+  <polyline points="752,170 752,212 128,212 128,246" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
