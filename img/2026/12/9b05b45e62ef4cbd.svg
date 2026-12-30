@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="monospace">
+  <defs>
+    <marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="14" font-weight="bold" fill="#2B2823">log_object straddles two pages</text>
+  <text x="310" y="40" font-size="12" fill="#9E9B93">[ userland mmap, 2 pages ]</text>
+
+  <!-- zone -->
+  <rect x="24" y="50" width="752" height="254" fill="#97B36E" fill-opacity="0.13"/>
+  <text x="768" y="68" font-size="11" font-weight="bold" text-anchor="end" fill="#97B36E">userland</text>
+
+  <!-- pages -->
+  <rect x="40" y="100" width="360" height="170" fill="#FBF9F3" stroke="#97B36E" stroke-width="2"/>
+  <rect x="400" y="100" width="360" height="170" fill="none" stroke="#D07E74" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="40" y="88" font-size="11" fill="#97B36E">page 0: present (zeroed)</text>
+  <text x="760" y="88" font-size="11" text-anchor="end" fill="#D07E74">page 1: userfaultfd MISSING</text>
+
+  <!-- struct, 56px per 0x10 bytes -->
+  <text x="120" y="134" font-size="11" fill="#6E675C">reqptr = map + page_size - 0x50</text>
+  <rect x="120" y="150" width="56" height="56" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="176" y="150" width="224" height="56" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="400" y="150" width="112" height="56" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <g font-size="11" text-anchor="middle" fill="#2B2823">
+    <text x="148" y="175">hash</text>
+    <text x="288" y="175">content</text>
+    <text x="456" y="175">message</text>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#6E675C">
+    <text x="148" y="192">0x10</text>
+    <text x="288" y="192">0x40</text>
+    <text x="456" y="192">0x20</text>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#9E9B93">
+    <text x="120" y="224">+0x00</text>
+    <text x="176" y="224">+0x10</text>
+    <text x="378" y="224">+0x50</text>
+    <text x="512" y="224">+0x70</text>
+  </g>
+  <text x="636" y="175" font-size="10" text-anchor="middle" fill="#9E9B93">no page here until</text>
+  <text x="636" y="190" font-size="10" text-anchor="middle" fill="#9E9B93">UFFDIO_COPY</text>
+
+  <!-- page boundary -->
+  <line x1="400" y1="70" x2="400" y2="290" stroke="#2B2823" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="400" y="62" font-size="10" text-anchor="middle" fill="#2B2823">map + page_size</text>
+
+  <!-- kernel access -->
+  <line x1="456" y1="320" x2="456" y2="210" stroke="#D07E74" stroke-width="2" marker-end="url(#red)"/>
+  <circle cx="456" cy="304" r="4" fill="#AE97CD"/>
+  <text x="468" y="294" font-size="10" fill="#D07E74">page fault: the kernel blocks here</text>
+  <rect x="180" y="320" width="440" height="60" fill="#FBF9F3" stroke="#AE97CD" stroke-width="2"/>
+  <text x="400" y="345" font-size="11" text-anchor="middle" fill="#2B2823">kernel, mid-ioctl</text>
+  <text x="400" y="364" font-size="11" text-anchor="middle" fill="#6E675C">copy_to_user(req->message, ..., MESSAGE_MAXSZ)</text>
+
+  <text x="400" y="415" font-size="10" text-anchor="middle" fill="#9E9B93">the kernel's own access to req->message, not any userspace write, is what faults here</text>
+</svg>

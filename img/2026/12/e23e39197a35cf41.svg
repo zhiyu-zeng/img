@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" font-family="monospace">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/>
+    </marker>
+    <marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5FA0A4"/>
+    </marker>
+    <marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/>
+    </marker>
+    <marker id="kernel" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,6 L9,3 z" fill="#AE97CD"/>
+    </marker>
+  </defs>
+  <rect width="880" height="500" fill="#F4F1E8"/>
+  <text x="40" y="38" font-size="14" font-weight="bold" fill="#2B2823">the UAF race</text>
+  <text x="156" y="38" font-size="12" fill="#9E9B93">[ same pointer, different object ]</text>
+  <text x="792" y="38" font-size="10" text-anchor="end" fill="#9E9B93">time</text>
+  <line x1="800" y1="34" x2="840" y2="34" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- zones -->
+  <rect x="24" y="54" width="832" height="228" fill="#97B36E" fill-opacity="0.13"/>
+  <rect x="24" y="282" width="832" height="154" fill="#AE97CD" fill-opacity="0.13"/>
+  <text x="848" y="76" font-size="11" font-weight="bold" text-anchor="end" fill="#97B36E">userland (exploit threads)</text>
+  <text x="848" y="306" font-size="11" font-weight="bold" text-anchor="end" fill="#AE97CD">kernel land</text>
+
+  <!-- lane A -->
+  <text x="40" y="76" font-size="11" fill="#6E675C">Thread A (ioctl)</text>
+  <rect x="40" y="88" width="180" height="58" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="130" y="112" font-size="10" text-anchor="middle" fill="#6E675C">1. get_object()</text>
+  <text x="130" y="131" font-size="11" text-anchor="middle" fill="#5FA0A4">target = P</text>
+
+  <line x1="220" y1="117" x2="238" y2="117" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="240" y="88" width="424" height="58" fill="none" stroke="#D0B378" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="452" y="112" font-size="12" font-weight="bold" text-anchor="middle" fill="#D0B378">BLOCKED</text>
+  <text x="452" y="131" font-size="10" text-anchor="middle" fill="#6E675C">2. page fault mid-syscall, target stays live</text>
+  <line x1="664" y1="117" x2="682" y2="117" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="684" y="88" width="156" height="58" fill="#FBF9F3" stroke="#D07E74" stroke-width="2"/>
+  <text x="762" y="112" font-size="10" text-anchor="middle" fill="#6E675C">6. resumes, uses target</text>
+  <text x="762" y="131" font-size="11" text-anchor="middle" fill="#D07E74">target == P, still</text>
+
+  <!-- lane B -->
+  <text x="240" y="184" font-size="11" fill="#6E675C">Thread B (handler)</text>
+  <line x1="390" y1="146" x2="390" y2="180" stroke="#B3AB9B" stroke-width="2"/>
+  <polyline points="390,180 368,180 368,194" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="398" y="168" font-size="10" fill="#9E9B93">fault wakes B</text>
+
+  <rect x="240" y="196" width="136" height="58" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="308" y="220" font-size="10" text-anchor="middle" fill="#6E675C">3. save, same hash</text>
+  <text x="308" y="239" font-size="11" text-anchor="middle" fill="#D07E74">kfree(P)</text>
+  <line x1="376" y1="225" x2="388" y2="225" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="390" y="196" width="136" height="58" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="458" y="220" font-size="10" text-anchor="middle" fill="#6E675C">4. new kmalloc-32</text>
+  <text x="458" y="239" font-size="11" text-anchor="middle" fill="#D07E74">returns P</text>
+  <line x1="526" y1="225" x2="538" y2="225" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="540" y="196" width="124" height="58" fill="#FBF9F3" stroke="#B3AB9B" stroke-width="2"/>
+  <text x="602" y="220" font-size="10" text-anchor="middle" fill="#6E675C">5. resolve page</text>
+  <text x="602" y="239" font-size="11" text-anchor="middle" fill="#2B2823">UFFDIO_COPY</text>
+  <polyline points="664,225 704,225 704,150" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="696" y="184" font-size="10" text-anchor="end" fill="#9E9B93">wakes A</text>
+
+  <!-- slot P over time -->
+  <line x1="24" y1="282" x2="856" y2="282" stroke="#2B2823" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="472" y="306" font-size="11" fill="#6E675C">slot P (kmalloc-32) over time</text>
+
+  <rect x="40" y="326" width="180" height="70" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="3"/>
+  <text x="130" y="350" font-size="11" text-anchor="middle" fill="#5FA0A4">P</text>
+  <text x="130" y="368" font-size="11" text-anchor="middle" fill="#2B2823">hash_object</text>
+  <text x="130" y="385" font-size="10" text-anchor="middle" fill="#6E675C">kmalloc-32</text>
+
+  <rect x="240" y="326" width="136" height="70" fill="none" stroke="#9E9B93" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="308" y="350" font-size="11" text-anchor="middle" fill="#9E9B93">P</text>
+  <text x="308" y="368" font-size="11" text-anchor="middle" fill="#9E9B93">freed</text>
+
+  <rect x="390" y="326" width="450" height="70" fill="#FBF9F3" stroke="#D07E74" stroke-width="3"/>
+  <text x="615" y="350" font-size="11" text-anchor="middle" fill="#D07E74">P</text>
+  <text x="615" y="368" font-size="11" text-anchor="middle" fill="#2B2823">another object</text>
+  <text x="615" y="385" font-size="10" text-anchor="middle" fill="#6E675C">kernel object or attacker bytes</text>
+
+  <line x1="220" y1="361" x2="238" y2="361" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="376" y1="361" x2="388" y2="361" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="308" y1="254" x2="308" y2="324" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="458" y1="254" x2="458" y2="324" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- syscalls crossing into the kernel -->
+  <line x1="180" y1="146" x2="180" y2="324" stroke="#AE97CD" stroke-width="2" marker-end="url(#kernel)"/>
+  <circle cx="180" cy="282" r="4" fill="#AE97CD"/>
+  <text x="189" y="274" font-size="10" fill="#AE97CD">ioctl</text>
+  <circle cx="308" cy="282" r="4" fill="#AE97CD"/>
+  <text x="317" y="274" font-size="10" fill="#AE97CD">ioctl</text>
+  <circle cx="458" cy="282" r="4" fill="#AE97CD"/>
+  <text x="467" y="274" font-size="10" fill="#AE97CD">syscall</text>
+
+  <!-- the same pointer, before and after -->
+  <line x1="130" y1="146" x2="130" y2="322" stroke="#5FA0A4" stroke-width="3" marker-end="url(#teal)"/>
+  <text x="120" y="230" font-size="11" text-anchor="end" fill="#5FA0A4">target</text>
+  <line x1="762" y1="146" x2="762" y2="322" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+  <text x="772" y="230" font-size="11" fill="#D07E74">target</text>
+
+  <text x="130" y="420" font-size="10" text-anchor="middle" fill="#5FA0A4">before: the right object</text>
+  <text x="762" y="420" font-size="10" text-anchor="middle" fill="#D07E74">after: the wrong one</text>
+  <text x="440" y="466" font-size="11" text-anchor="middle" fill="#6E675C">target never changes, what lives at P does</text>
+</svg>
