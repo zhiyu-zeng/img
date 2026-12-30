@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/></marker>
+<marker id="gold" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D0B378"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2,12 L12,-2 M-2,2 L2,-2 M8,12 L12,8" stroke="#D0B378" stroke-width="2" stroke-opacity="0.55"/></pattern>
+</defs>
+<rect width="880" height="430" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">a longer m_ts reads the next slot</text>
+<text x="40" y="84" font-size="14" text-anchor="start" font-weight="bold" fill="#6F86AB">msg_msg</text>
+<text x="444" y="84" font-size="14" text-anchor="start" font-weight="bold" fill="#8E74B3">tty_struct</text>
+<text x="840" y="40" font-size="12" text-anchor="end" fill="#6E675C">adjacent kmalloc-1024 slots</text>
+<rect x="40" y="96" width="110" height="56" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<rect x="40" y="96" width="110" height="56" fill="#8A9FC0" fill-opacity="0.45" stroke="#8A9FC0" stroke-width="2"/>
+<rect x="150" y="96" width="290" height="56" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<rect x="150" y="96" width="290" height="56" fill="#8A9FC0" fill-opacity="0.15" stroke="#8A9FC0" stroke-width="2"/>
+<rect x="440" y="96" width="400" height="56" fill="#FBF9F3" fill-opacity="1" stroke="#AE97CD" stroke-width="2"/>
+<rect x="440" y="96" width="400" height="56" fill="#AE97CD" fill-opacity="0.15" stroke="#AE97CD" stroke-width="2"/>
+<rect x="500" y="96" width="70" height="56" fill="#FBF9F3" fill-opacity="1" stroke="#AE97CD" stroke-width="2"/>
+<rect x="500" y="96" width="70" height="56" fill="#AE97CD" fill-opacity="0.6" stroke="#AE97CD" stroke-width="2"/>
+<rect x="40" y="96" width="400" height="56" fill="none" fill-opacity="1" stroke="#8A9FC0" stroke-width="3"/>
+<rect x="440" y="96" width="400" height="56" fill="none" fill-opacity="1" stroke="#AE97CD" stroke-width="3"/>
+<text x="95" y="120" font-size="13" text-anchor="middle" fill="#2B2823">header</text>
+<text x="95" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#D07E74">m_ts</text>
+<text x="295" y="129" font-size="13" text-anchor="middle" fill="#2B2823">data</text>
+<text x="535" y="129" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">ops</text>
+<text x="150" y="170" font-size="12" text-anchor="middle" fill="#6E675C">+0x30</text>
+<text x="440" y="170" font-size="12" text-anchor="middle" fill="#6E675C">+0x400</text>
+<text x="504" y="170" font-size="12" text-anchor="middle" fill="#6E675C">tty+0x18</text>
+<polyline points="150,177 150,189" fill="none" stroke="#B3AB9B" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="150,254 150,275" fill="none" stroke="#B3AB9B" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="440,177 440,189" fill="none" stroke="#B3AB9B" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="440,254 440,275" fill="none" stroke="#B3AB9B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="40" y="206" font-size="14" text-anchor="start" fill="#6E675C">m_ts = 0x3d0: stops at slot end</text>
+<rect x="150" y="216" width="290" height="36" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="3"/>
+<text x="295" y="239" font-size="13" text-anchor="middle" fill="#5FA0A4">msgrcv reads data</text>
+<text x="40" y="292" font-size="14" text-anchor="start" fill="#6E675C">m_ts = 0x500: continues into tty_struct</text>
+<rect x="150" y="302" width="290" height="40" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="3"/>
+<text x="295" y="327" font-size="13" text-anchor="middle" fill="#5FA0A4">msgrcv reads data</text>
+<rect x="440" y="302" width="260" height="40" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="3"/>
+<rect x="500" y="302" width="70" height="40" fill="#D07E74" fill-opacity="0.35" stroke="#D07E74" stroke-width="2"/>
+<text x="535" y="327" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">ops</text>
+<text x="635" y="327" font-size="13" text-anchor="middle" fill="#D07E74">leaked</text>
+<text x="710" y="327" font-size="12" text-anchor="start" fill="#6E675C">tty+0x130</text>
+<polyline points="535,342 535,371" fill="none" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+<text x="523" y="362" font-size="12" text-anchor="end" fill="#6E675C">buffer + 0x3e8</text>
+<text x="535" y="392" font-size="14" text-anchor="middle" font-weight="bold" fill="#D07E74">kbase = ops - 0x1073ce0</text>
+</svg>

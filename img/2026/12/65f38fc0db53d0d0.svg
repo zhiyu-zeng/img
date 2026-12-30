@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 780" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D07E74"/></marker>
+<marker id="gold" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#D0B378"/></marker>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2,12 L12,-2 M-2,2 L2,-2 M8,12 L12,8" stroke="#D0B378" stroke-width="2" stroke-opacity="0.55"/></pattern>
+</defs>
+<rect width="880" height="780" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">two blocked writes, one chunk</text>
+<text x="162.0" y="84" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">main</text>
+<polyline points="162.0,94 162.0,748" fill="none" stroke="#DDD6C6" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="333.0" y="84" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">handler A</text>
+<polyline points="333.0,94 333.0,748" fill="none" stroke="#DDD6C6" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="469.0" y="84" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">writer B</text>
+<polyline points="469.0,94 469.0,748" fill="none" stroke="#DDD6C6" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="600.0" y="84" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">handler B</text>
+<polyline points="600.0,94 600.0,748" fill="none" stroke="#DDD6C6" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="48,104 48,748" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="48" y="84" font-size="12" text-anchor="middle" fill="#9E9B93">time</text>
+<text x="770" y="64" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">THE CHUNK</text>
+<text x="770" y="84" font-size="12" text-anchor="middle" fill="#6E675C">same address</text>
+<polyline points="252,119 697,119" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="398,321 697,321" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="398,369 697,369" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="252,506 697,506" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="252,561 697,561" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="252,609 537,609" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="252,449 697,449" fill="none" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+<polyline points="524,667 697,667" fill="none" stroke="#D07E74" stroke-width="3" marker-end="url(#red)"/>
+<rect x="437.0" y="182" width="64" height="468" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<rect x="437.0" y="182" width="64" height="468" fill="url(#hatch)" fill-opacity="1" stroke="#D0B378" stroke-width="3"/>
+<rect x="456.0" y="374.0" width="26" height="84" fill="#FBF9F3"/>
+<text x="469.0" y="421.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#9A7B36" transform="rotate(-90 469.0 416.0)">blocked</text>
+<rect x="130.0" y="292" width="64" height="140" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<rect x="130.0" y="292" width="64" height="140" fill="url(#hatch)" fill-opacity="1" stroke="#D0B378" stroke-width="3"/>
+<rect x="149.0" y="320.0" width="26" height="84" fill="#FBF9F3"/>
+<text x="162.0" y="367.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#9A7B36" transform="rotate(-90 162.0 362.0)">blocked</text>
+<polyline points="501.0,215 537,215" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="194.0,321 265,321" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="268,417 197.0,417" fill="none" stroke="#D0B378" stroke-width="2" marker-end="url(#gold)"/>
+<polyline points="540,638 504.0,638" fill="none" stroke="#D0B378" stroke-width="2" marker-end="url(#gold)"/>
+<rect x="72" y="104" width="180" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="162.0" y="123.5" font-size="13" text-anchor="middle" fill="#2B2823">ALLOC</text>
+<rect x="414" y="152" width="110" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<text x="469.0" y="171.5" font-size="13" text-anchor="middle" fill="#2B2823">write B</text>
+<rect x="540" y="200" width="120" height="44" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="600.0" y="218.0" font-size="13" text-anchor="middle" fill="#2B2823">page fault</text>
+<text x="600.0" y="235.0" font-size="13" text-anchor="middle" fill="#2B2823">b_blocked = 1</text>
+<polyline points="600,244 600,594" fill="none" stroke="#B3AB9B" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="542" y="398" width="116" height="22" fill="#F4F1E8"/>
+<text x="600" y="413" font-size="13" text-anchor="middle" fill="#6E675C">waits for b_go</text>
+<rect x="72" y="262" width="180" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<text x="162.0" y="281.5" font-size="13" text-anchor="middle" fill="#2B2823">write A</text>
+<rect x="268" y="306" width="130" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="333.0" y="325.5" font-size="13" text-anchor="middle" fill="#2B2823">free (only one)</text>
+<rect x="268" y="354" width="130" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="333.0" y="373.5" font-size="13" text-anchor="middle" fill="#2B2823">msgsnd</text>
+<rect x="268" y="402" width="130" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<text x="333.0" y="421.5" font-size="13" text-anchor="middle" fill="#2B2823">UFFDIO_COPY</text>
+<rect x="72" y="432" width="180" height="34" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="2"/>
+<text x="162.0" y="453.5" font-size="13" text-anchor="middle" fill="#D07E74">A writes m_ts</text>
+<rect x="72" y="484" width="180" height="44" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="162.0" y="502.0" font-size="13" text-anchor="middle" fill="#2B2823">msgrcv</text>
+<text x="162.0" y="519.0" font-size="13" text-anchor="middle" fill="#2B2823">leaks kernel base</text>
+<rect x="72" y="546" width="180" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="162.0" y="565.5" font-size="13" text-anchor="middle" fill="#2B2823">pipe() + splice()</text>
+<rect x="72" y="594" width="180" height="30" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="162.0" y="613.5" font-size="13" text-anchor="middle" fill="#2B2823">b_go = 1</text>
+<rect x="540" y="594" width="120" height="56" fill="#FBF9F3" fill-opacity="1" stroke="#D0B378" stroke-width="2"/>
+<text x="600.0" y="626.5" font-size="13" text-anchor="middle" fill="#2B2823">UFFDIO_COPY</text>
+<rect x="414" y="650" width="110" height="34" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="2"/>
+<text x="469.0" y="671.5" font-size="13" text-anchor="middle" fill="#D07E74">B writes ops</text>
+<rect x="72" y="702" width="180" height="44" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<text x="162.0" y="720.0" font-size="13" text-anchor="middle" fill="#2B2823">write(pipe)</text>
+<text x="162.0" y="737.0" font-size="13" text-anchor="middle" fill="#2B2823">file page modified</text>
+<rect x="700" y="119" width="140" height="202" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="3"/>
+<rect x="700" y="119" width="140" height="202" fill="#5FA0A4" fill-opacity="0.45" stroke="#5FA0A4" stroke-width="3"/>
+<text x="770" y="225.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">module</text>
+<rect x="700" y="323" width="140" height="44" fill="none" fill-opacity="1" stroke="#9E9B93" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="770" y="350.0" font-size="14" text-anchor="middle" fill="#6E675C">free</text>
+<rect x="700" y="369" width="140" height="137" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="3"/>
+<rect x="700" y="369" width="140" height="137" fill="#8A9FC0" fill-opacity="0.45" stroke="#8A9FC0" stroke-width="3"/>
+<text x="770" y="442.5" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">msg_msg</text>
+<rect x="700" y="508" width="140" height="51" fill="none" fill-opacity="1" stroke="#9E9B93" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="770" y="538.5" font-size="14" text-anchor="middle" fill="#6E675C">free</text>
+<rect x="700" y="561" width="140" height="187" fill="#FBF9F3" fill-opacity="1" stroke="#AE97CD" stroke-width="3"/>
+<rect x="700" y="561" width="140" height="187" fill="#AE97CD" fill-opacity="0.45" stroke="#AE97CD" stroke-width="3"/>
+<text x="770" y="659.5" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">pipe_buffer[]</text>
+</svg>

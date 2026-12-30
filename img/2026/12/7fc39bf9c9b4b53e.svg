@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#5FA0A4"/></marker>
+</defs>
+<rect width="880" height="390" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">kno_puts exploit chain</text>
+<polygon points="26,62 854,62 854,226 432,226 432,364 26,364" fill="#8A9FC0" fill-opacity="0.12" stroke="#8A9FC0" stroke-width="1.5" stroke-dasharray="5,3"/>
+<rect x="446" y="240" width="408" height="124" fill="#D07E74" fill-opacity="0.12" stroke="#D07E74" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="40" y="83" font-size="13" text-anchor="start" font-weight="bold" fill="#5F779E">uid 1000</text>
+<text x="460" y="261" font-size="13" text-anchor="start" font-weight="bold" fill="#D07E74">root</text>
+<rect x="40" y="96" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="128" y="119" font-size="14" text-anchor="middle" fill="#2B2823">park</text>
+<text x="128" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">B, then A</text>
+<text x="128" y="158" font-size="12" text-anchor="middle" fill="#6E675C">two blocked writes</text>
+<polyline points="216,133 246,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="248" y="96" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="336" y="119" font-size="14" text-anchor="middle" fill="#2B2823">free, reclaim with</text>
+<text x="336" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">msg_msg</text>
+<text x="336" y="158" font-size="12" text-anchor="middle" fill="#6E675C">A enlarges m_ts</text>
+<polyline points="424,133 454,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="456" y="96" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="544" y="119" font-size="14" text-anchor="middle" fill="#2B2823">leak tty ops</text>
+<text x="544" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">kernel base</text>
+<text x="544" y="158" font-size="12" text-anchor="middle" fill="#6E675C">msgrcv re-frees chunk</text>
+<polyline points="632,133 662,133" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="664" y="96" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="752" y="119" font-size="14" text-anchor="middle" fill="#2B2823">reclaim with</text>
+<text x="752" y="137" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">pipe_buffer</text>
+<text x="752" y="158" font-size="12" text-anchor="middle" fill="#6E675C">splice, B swaps ops</text>
+<rect x="40" y="274" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="128" y="297" font-size="14" text-anchor="middle" fill="#2B2823">write(pipe)</text>
+<text x="128" y="315" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">shellcode</text>
+<text x="128" y="336" font-size="12" text-anchor="middle" fill="#6E675C">at busybox entry point</text>
+<polyline points="216,311 246,311" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="248" y="274" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#8A9FC0" stroke-width="2"/>
+<text x="336" y="297" font-size="14" text-anchor="middle" fill="#2B2823">exit</text>
+<text x="336" y="315" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">the shell</text>
+<text x="336" y="336" font-size="12" text-anchor="middle" fill="#6E675C">hands back to init</text>
+<polyline points="424,311 454,311" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="456" y="274" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#D07E74" stroke-width="2"/>
+<text x="544" y="297" font-size="14" text-anchor="middle" fill="#2B2823">init runs</text>
+<text x="544" y="315" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">poweroff</text>
+<text x="544" y="336" font-size="12" text-anchor="middle" fill="#6E675C">= patched busybox</text>
+<polyline points="632,311 662,311" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="664" y="274" width="176" height="74" fill="#FBF9F3" fill-opacity="1" stroke="#97B36E" stroke-width="2"/>
+<rect x="664" y="274" width="176" height="74" fill="#97B36E" fill-opacity="0.35" stroke="#97B36E" stroke-width="2"/>
+<text x="752" y="316" font-size="14" text-anchor="middle" font-weight="bold" fill="#2B2823">flag</text>
+<polyline points="752,170 752,204 128,204 128,272" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

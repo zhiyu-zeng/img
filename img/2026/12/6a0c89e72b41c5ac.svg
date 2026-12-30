@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 484" font-family="monospace">
+  <defs>
+    <marker id="teal" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,8 L11,4 z" fill="#5FA0A4"/>
+    </marker>
+    <marker id="red" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L0,8 L11,4 z" fill="#D07E74"/>
+    </marker>
+  </defs>
+  <rect width="880" height="484" fill="#F4F1E8"/>
+  <text x="40" y="40" font-size="16" font-weight="bold" fill="#2B2823">one write(), two objects</text>
+
+  <!-- scale: 84px per 8 bytes, chunk offset 0 at x=180 -->
+  <!-- step 1: old object -->
+  <text x="160" y="109" font-size="14" font-weight="bold" text-anchor="end" fill="#5FA0A4">module chunk</text>
+  <text x="160" y="129" font-size="12" text-anchor="end" fill="#6E675C">1. before free</text>
+  <rect x="180" y="84" width="660" height="56" fill="#FBF9F3" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="180" y="84" width="252" height="56" fill="#5FA0A4" fill-opacity="0.3" stroke="#5FA0A4" stroke-width="2"/>
+  <text x="306" y="117" font-size="13" text-anchor="middle" fill="#2B2823">harmless write</text>
+  <text x="636" y="117" font-size="13" text-anchor="middle" fill="#6E675C">copy blocks at the page boundary</text>
+  <polyline points="306,216 306,145" fill="none" stroke="#5FA0A4" stroke-width="2" marker-end="url(#teal)"/>
+
+  <!-- user pages -->
+  <rect x="40" y="220" width="392" height="56" fill="none" stroke="#B3AB9B" stroke-width="2"/>
+  <rect x="432" y="220" width="408" height="56" fill="none" stroke="#D0B378" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="180" y="220" width="252" height="56" fill="#FBF9F3"/>
+  <rect x="180" y="220" width="252" height="56" fill="#5FA0A4" fill-opacity="0.3" stroke="#5FA0A4" stroke-width="2"/>
+  <rect x="432" y="220" width="84" height="56" fill="#FBF9F3"/>
+  <rect x="432" y="220" width="84" height="56" fill="#D07E74" fill-opacity="0.3" stroke="#D07E74" stroke-width="2"/>
+  <text x="110" y="253" font-size="13" text-anchor="middle" fill="#6E675C">page 0: present</text>
+  <text x="678" y="253" font-size="13" text-anchor="middle" fill="#6E675C">page 1: held by userfaultfd</text>
+  <text x="306" y="253" font-size="13" text-anchor="middle" fill="#2B2823">user buffer: first 0x18 bytes</text>
+  <text x="474" y="253" font-size="13" text-anchor="middle" fill="#2B2823">last 8</text>
+  <line x1="432" y1="190" x2="432" y2="294" stroke="#6E675C" stroke-width="2"/>
+
+  <!-- step 2: new object -->
+  <polyline points="474,279 474,351" fill="none" stroke="#D07E74" stroke-width="2" marker-end="url(#red)"/>
+  <text x="490" y="321" font-size="13" fill="#D07E74">copy resumes at +0x18</text>
+  <text x="160" y="381" font-size="14" font-weight="bold" text-anchor="end" fill="#8A9FC0">msg_msg</text>
+  <text x="160" y="401" font-size="12" text-anchor="end" fill="#6E675C">2. after free,</text>
+  <text x="160" y="417" font-size="12" text-anchor="end" fill="#6E675C">same address</text>
+  <rect x="180" y="356" width="660" height="56" fill="#FBF9F3" stroke="#8A9FC0" stroke-width="2"/>
+  <path d="M348,356 V412 M600,356 V412 M684,356 V412" stroke="#8A9FC0" stroke-width="2"/>
+  <rect x="432" y="356" width="84" height="56" fill="#D07E74" fill-opacity="0.3" stroke="#D07E74" stroke-width="3"/>
+  <g font-size="13" text-anchor="middle" fill="#2B2823">
+    <text x="264" y="389">m_list</text>
+    <text x="390" y="389">m_type</text>
+    <text x="474" y="389" font-weight="bold">m_ts</text>
+    <text x="558" y="389">next</text>
+    <text x="642" y="389">security</text>
+    <text x="762" y="389">data</text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <path d="M182,424 V432 H428 V424 M520,424 V432 H838 V424" fill="none" stroke="#B3AB9B" stroke-width="2"/>
+    <text x="305" y="454" fill="#6E675C">untouched</text>
+    <text x="679" y="454" fill="#6E675C">untouched</text>
+    <text x="474" y="454" font-size="14" font-weight="bold" fill="#D07E74">overwritten</text>
+  </g>
+</svg>

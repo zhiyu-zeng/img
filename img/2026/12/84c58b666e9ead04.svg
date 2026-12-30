@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" font-family="monospace">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#B3AB9B"/></marker>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L0,6 L9,3 z" fill="#5FA0A4"/></marker>
+</defs>
+<rect width="880" height="560" fill="#F4F1E8"/>
+<text x="40" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#2B2823">one pointer makes a read-only file writable</text>
+<text x="40" y="78" font-size="14" text-anchor="start" font-weight="bold" fill="#2B2823">pipe slot 0</text>
+<text x="450" y="78" font-size="14" text-anchor="start" font-weight="bold" fill="#2B2823">/bin/busybox page cache, opened read-only</text>
+<text x="40" y="112" font-size="14" text-anchor="start" fill="#6E675C">1. splice() one byte: merge forbidden</text>
+<rect x="40" y="126" width="300" height="96" fill="#FBF9F3" fill-opacity="1" stroke="#5FA0A4" stroke-width="2"/>
+<text x="54" y="143" font-size="13" text-anchor="start" fill="#6E675C">page</text>
+<text x="120" y="143" font-size="13" text-anchor="start" fill="#2B2823">busybox page</text>
+<line x1="41" y1="150" x2="339" y2="150" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="167" font-size="13" text-anchor="start" fill="#6E675C">offset</text>
+<text x="120" y="167" font-size="13" text-anchor="start" fill="#2B2823">X-1</text>
+<line x1="41" y1="174" x2="339" y2="174" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="191" font-size="13" text-anchor="start" fill="#6E675C">len</text>
+<text x="120" y="191" font-size="13" text-anchor="start" fill="#2B2823">1</text>
+<line x1="41" y1="198" x2="339" y2="198" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="215" font-size="13" text-anchor="start" fill="#6E675C">ops</text>
+<text x="120" y="215" font-size="13" text-anchor="start" fill="#2B2823">page_cache_pipe_buf_ops</text>
+<polyline points="340,138 447,138" fill="none" stroke="#5FA0A4" stroke-width="2" marker-end="url(#teal)"/>
+<rect x="450" y="126" width="390" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<rect x="570" y="126" width="30" height="60" fill="#5FA0A4" fill-opacity="0.4" stroke="#5FA0A4" stroke-width="2"/>
+<text x="510" y="161" font-size="13" text-anchor="middle" fill="#6E675C">code</text>
+<text x="720" y="161" font-size="13" text-anchor="middle" fill="#6E675C">entry code</text>
+<line x1="600" y1="187" x2="600" y2="206" stroke="#6E675C" stroke-width="1.5"/>
+<text x="582" y="204" font-size="13" text-anchor="middle" fill="#6E675C">X-1</text>
+<text x="607" y="204" font-size="13" text-anchor="start" fill="#2B2823">X = entry point</text>
+<text x="40" y="262" font-size="14" text-anchor="start" fill="#6E675C">2. blocked write B swaps ops: merge allowed</text>
+<rect x="40" y="276" width="300" height="96" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<rect x="40" y="348" width="300" height="24" fill="#D07E74" fill-opacity="0.25" stroke="#D07E74" stroke-width="2"/>
+<text x="54" y="293" font-size="13" text-anchor="start" fill="#6E675C">page</text>
+<text x="120" y="293" font-size="13" text-anchor="start" fill="#2B2823">busybox page</text>
+<line x1="41" y1="300" x2="339" y2="300" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="317" font-size="13" text-anchor="start" fill="#6E675C">offset</text>
+<text x="120" y="317" font-size="13" text-anchor="start" fill="#2B2823">X-1</text>
+<line x1="41" y1="324" x2="339" y2="324" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="341" font-size="13" text-anchor="start" fill="#6E675C">len</text>
+<text x="120" y="341" font-size="13" text-anchor="start" fill="#2B2823">1</text>
+<text x="54" y="365" font-size="13" text-anchor="start" fill="#6E675C">ops</text>
+<text x="120" y="365" font-size="13" text-anchor="start" font-weight="bold" fill="#2B2823">anon_pipe_buf_ops</text>
+<polyline points="340,288 447,288" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="450" y="276" width="390" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<rect x="570" y="276" width="30" height="60" fill="#9E9B93" fill-opacity="0.25" stroke="#B3AB9B" stroke-width="2"/>
+<text x="510" y="311" font-size="13" text-anchor="middle" fill="#6E675C">code</text>
+<text x="720" y="311" font-size="13" text-anchor="middle" fill="#6E675C">entry code</text>
+<line x1="600" y1="337" x2="600" y2="356" stroke="#6E675C" stroke-width="1.5"/>
+<text x="582" y="354" font-size="13" text-anchor="middle" fill="#6E675C">X-1</text>
+<text x="607" y="354" font-size="13" text-anchor="start" fill="#2B2823">X</text>
+<text x="40" y="412" font-size="14" text-anchor="start" fill="#6E675C">3. write(pipe) appends at offset+len = X</text>
+<rect x="40" y="426" width="300" height="96" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<rect x="40" y="474" width="300" height="24" fill="#97B36E" fill-opacity="0.25" stroke="#97B36E" stroke-width="2"/>
+<text x="54" y="443" font-size="13" text-anchor="start" fill="#6E675C">page</text>
+<text x="120" y="443" font-size="13" text-anchor="start" fill="#2B2823">busybox page</text>
+<line x1="41" y1="450" x2="339" y2="450" stroke="#E6E0D2" stroke-width="1"/>
+<text x="54" y="467" font-size="13" text-anchor="start" fill="#6E675C">offset</text>
+<text x="120" y="467" font-size="13" text-anchor="start" fill="#2B2823">X-1</text>
+<text x="54" y="491" font-size="13" text-anchor="start" fill="#6E675C">len</text>
+<text x="120" y="491" font-size="13" text-anchor="start" font-weight="bold" fill="#2B2823">1 → 1 + n</text>
+<text x="54" y="515" font-size="13" text-anchor="start" fill="#6E675C">ops</text>
+<text x="120" y="515" font-size="13" text-anchor="start" fill="#2B2823">anon_pipe_buf_ops</text>
+<polyline points="340,438 447,438" fill="none" stroke="#B3AB9B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="450" y="426" width="390" height="60" fill="#FBF9F3" fill-opacity="1" stroke="#B3AB9B" stroke-width="2"/>
+<rect x="570" y="426" width="30" height="60" fill="#9E9B93" fill-opacity="0.25" stroke="#B3AB9B" stroke-width="2"/>
+<text x="510" y="461" font-size="13" text-anchor="middle" fill="#6E675C">code</text>
+<rect x="600" y="426" width="170" height="60" fill="#97B36E" fill-opacity="0.35" stroke="#97B36E" stroke-width="2"/>
+<text x="685" y="461" font-size="13" text-anchor="middle" font-weight="bold" fill="#2B2823">shellcode, n bytes</text>
+<text x="805" y="461" font-size="13" text-anchor="middle" fill="#6E675C">code</text>
+<line x1="600" y1="487" x2="600" y2="506" stroke="#6E675C" stroke-width="1.5"/>
+<text x="582" y="504" font-size="13" text-anchor="middle" fill="#6E675C">X-1</text>
+<text x="607" y="504" font-size="13" text-anchor="start" fill="#2B2823">X</text>
+</svg>
